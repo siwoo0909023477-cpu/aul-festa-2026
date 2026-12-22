@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#1c2822">
 <meta property="og:title" content="A.U.L. 페스타 모바일 리플렛">
 <meta property="og:description" content="프로그램 안내와 부스 스탬프 투어">
-<meta property="og:image" content="https://siwoo0909023477-cpu.github.io/aul-festa-2026/assets/cover.webp">
+<meta property="og:image" content="https://siwoo0909023477-cpu.github.io/aul-festa-2026/assets/share.jpg">
 <link rel="icon" href="assets/stamp-pink.png">
 <link rel="apple-touch-icon" href="assets/stamp-pink.png">
 <link rel="preload" href="assets/cover.webp" as="image">
@@ -85,10 +85,13 @@ td .got{width:26px;height:26px;margin:3px auto 0;transform:rotate(-8deg)}
 .art{display:flex;justify-content:space-between;align-items:flex-end;margin-top:var(--s2)}
 
 #booths td:first-child,#booths td:nth-child(3){white-space:nowrap;padding-left:2px;padding-right:2px}
-#booths td:first-child{font-size:.95em}
+#booths td:first-child{font-size:.9em}
+#films td:nth-child(odd){white-space:nowrap;padding-left:1px;padding-right:1px}
+.latin{font-family:Body,sans-serif;font-size:.86em;font-weight:700;-webkit-text-stroke:0}
+.slot{white-space:nowrap}
 #booths td.mapcell{white-space:normal;padding:0;font-size:inherit}
 /* 지도 */
-.go{display:block;width:100%;min-height:44px;padding:0;border:0;background:none;cursor:pointer;line-height:1.25;font-size:.95em;letter-spacing:0;color:var(--chalk);text-decoration:underline var(--gold) 2px;text-underline-offset:4px}
+.go{display:block;width:100%;min-height:44px;padding:0;border:0;background:none;cursor:pointer;line-height:1.25;font-size:.89em;letter-spacing:0;color:var(--chalk);text-decoration:underline var(--gold) 2px;text-underline-offset:4px}
 .go[aria-expanded=true]{color:var(--gold)}
 td.mapcell{padding:0}
 .map{padding:var(--s2);background:#1a2521;font:700 .95rem/1.4 Body,sans-serif;-webkit-text-stroke:0;letter-spacing:0;text-align:center}
@@ -149,6 +152,7 @@ td.mapcell{padding:0}
 .keys button:active{background:#4b6c63}
 .keys button:disabled{opacity:.4;cursor:default}
 
+.more{display:flex;align-items:center;justify-content:center;margin-top:var(--s3);text-decoration:none}
 /* 교환 QR, 학생회 확인 */
 .pass{margin:var(--s3) auto 0;max-width:280px;padding:4px;border-radius:9px;background:#fff}
 .qr{display:block;width:100%;height:auto;stroke:none}
@@ -247,7 +251,7 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 </div></nav>
 <script>
 "use strict";
-const PIN={"salt":"e6f221b4134e7d1299c860262ef3b50e","iter":600000,"len":10,"map":{"4c2bb61ba16d227260ab5707fd142fd9b2dab4aded762b85e5788473b14eb02e":"counsel","586f5d46aff4fa8a1ec85145678a1b318f415360d370d1023dc3ff0832f44b31":"reset","5908e4e801c3a7ce202ee2fb00b2a82d9023381911dd0fc6f7d4d47b18345a55":"broadcast","7c09f207cb406d68d3a63abca5f9a1862850b4e93cbeb668bc7536b134dba74b":"sigmas","808ebd10292a79e890cb94105e20efcd681a9be18a32ec2b7fd2edfe089d459e":"comic","8c869657a917ea2944d0796f960e2fd031ebd48cea7c6f8310fbe26023c73f29":"forum","9e44e3c658b4316eaf52cabaacbf1d24a8440105fe0d04c591769f1b3f15883f":"council","9fb626390365f7f51508b2c9862c5cd4cf8879c28bab81539dd44002c7163f09":"kaist","a0b51e1102194aaba2c4ff6afaea96ed4b494d12eb23292cbd4aabab748e6dd1":"isomer","a6eb6df661bbce9c98e389d699fbfe8b54a552ec7399936495a2e3d6e8f792c4":"biom","af0cb08e3fa332e0dfe9765e7e86270ee7ab10a5e7871556829a171145f4e0bd":"medicus","b1e90473b60926c140917618073d2317a4f238438abd9e88889ab376383a45b1":"sigma","b448f278d7eba715c111e07bbfae3c73b58e574356a935f19bbc1c9f3d2f209c":"teachers","bea56ea46f4bdd59660810a4d36e0a2b73d99e79cd037a28befc774a145ac105":"cosmos","c4bd3c36cb075e3491e9a64cd990b0b61f6e8fc62c93073b025d8c4e0c8da43c":"medidict","e2051bd8345fc8a340748d7dffc9d2203bc1f698aa790b26d5648a47b10a7863":"atrium","f9db374767b633dafbfc2430501b52ed5040a217e53ee04511c5932ef803e4f6":"book","fd53934d6e8cdce1e320a94c3af336d657fbc1dbc105599326f1e2e3d2c692d4":"arch"},"vault":"_tv-1ScgtRGn3wnbexYe3ZEFSnAZoQNlQYB_fyVDkDf-DOj9x0LlhPYcRw9Ocw4eevEo1TZ7VSwuwVR-b6Xud09lYwD8wK6t3n9wSfBmcUD-kx1wsjcYwt66VvjNPden-WxdEVHUP06KPlzOSJW35NpaD6iuw4s3Q-8QR23KxxAHgeIIGLNXiGoYGfGSuxp2d3pWER0Q2xEYXukTLYHxjzFO7dNRTVymdwX9i9wPTxHBACcPTxj0PdZLVy16am9onKYSg89GW9VLZKi5ueikzNUkQDHz_z3rB_yJyg-PS6Sqfkwh1pK0AVpT4wQvwBz6F7hQgYSDXPTEHwjmmKJWf1trhUVG2JSzwgr6nXEG6kMvPSg93qAXQy3g15u0tumqHlH-tGHcUGY_fHg3U9Wbo2iYjlTIEdwzjRwE6Yz_yQp_6y48fHwbai2kqeDN2IcarEKNHhKju0zz3GOs0Sg-a9Sw9m8sVRSHutGxofwD-thy8B6wqCQHjeeSJ3rgFAOhPnDqkkfzGof1M7FbPso0A9TFrjputtDvbJgRjBx-XS6QZdAxQUHiiTg1-RqXWQOraXvojyHkp_g6tteQMYJN4R4fbic7CvHGJxEzcrCI4t1K-oCteO1QL08zKceKamG7VkWvkj3tzTHyFDPfTUBRBkSLUteIFBpXv2cNKL-3AP3Z8yzUDfMe7NYSny7PRo7trA-N_hrCtlxe77DJ"};
+const PIN={"salt":"e6f221b4134e7d1299c860262ef3b50e","iter":600000,"len":10,"map":{"4c2bb61ba16d227260ab5707fd142fd9b2dab4aded762b85e5788473b14eb02e":"counsel","586f5d46aff4fa8a1ec85145678a1b318f415360d370d1023dc3ff0832f44b31":"reset","5908e4e801c3a7ce202ee2fb00b2a82d9023381911dd0fc6f7d4d47b18345a55":"broadcast","7c09f207cb406d68d3a63abca5f9a1862850b4e93cbeb668bc7536b134dba74b":"sigmas","808ebd10292a79e890cb94105e20efcd681a9be18a32ec2b7fd2edfe089d459e":"comic","8c869657a917ea2944d0796f960e2fd031ebd48cea7c6f8310fbe26023c73f29":"forum","9e44e3c658b4316eaf52cabaacbf1d24a8440105fe0d04c591769f1b3f15883f":"council","9fb626390365f7f51508b2c9862c5cd4cf8879c28bab81539dd44002c7163f09":"kaist","a0b51e1102194aaba2c4ff6afaea96ed4b494d12eb23292cbd4aabab748e6dd1":"isomer","a6eb6df661bbce9c98e389d699fbfe8b54a552ec7399936495a2e3d6e8f792c4":"biom","af0cb08e3fa332e0dfe9765e7e86270ee7ab10a5e7871556829a171145f4e0bd":"medicus","b1e90473b60926c140917618073d2317a4f238438abd9e88889ab376383a45b1":"sigma","b448f278d7eba715c111e07bbfae3c73b58e574356a935f19bbc1c9f3d2f209c":"teachers","bea56ea46f4bdd59660810a4d36e0a2b73d99e79cd037a28befc774a145ac105":"cosmos","c4bd3c36cb075e3491e9a64cd990b0b61f6e8fc62c93073b025d8c4e0c8da43c":"medidict","e2051bd8345fc8a340748d7dffc9d2203bc1f698aa790b26d5648a47b10a7863":"atrium","f9db374767b633dafbfc2430501b52ed5040a217e53ee04511c5932ef803e4f6":"book","fd53934d6e8cdce1e320a94c3af336d657fbc1dbc105599326f1e2e3d2c692d4":"arch"},"vault":"L46dCnFN_sXp7iuAvIaalue0XdDt8WaU3HdW9N3PmSUinQUOb7E-oWGyOQjRkEBfoNlWpiB_Vff0pEXCElJO53TL3TrNi4-YMZU1h2r5x97vR4hio10QXip0eHExFunqZiO7qmrx-z6bJjzWjJ2MO-IYrc0CZtWnSbtps1Iikj-JKlAGTNJxItvZNOsahwVru7grRb2LLvoiYEJFQ9kKWCfrXk2WZDmgVa7ZUEFieBw8r_1sivBJf1JOg89CmwmOv8XcN0jlqgI3XEh0uptELWcsX5-a9TcuKReRSBnBBz0OCItAI5_zK4eQqzqPPS5rfPRbKkk0E4Pf-ZMg6RjoXewmMsPNbGZ46sRd4AAZgBLozy2RWSzs7y0Kk8jGhdL-VJ8iXqZcTBcdAqO7X_-lhlBFGwRvTqY8u311gvSrUyQqK3MbgmNdlsdirgW0uolkLQEhVqw8qqZtuE3MxJnViAbNMN-SrDzLsORE_YJWE-hrE5cGrZH1XyX-SmKaYyw69EdTl_JHor1IFU2DYMN4J4u56Gay03vKLbXUFe9utH7mNey3a-zmAiw63HJGKs5--45ybOvbztMxnHJiu6kUkcuRpF8hlTXNqjnxSpICmf9CUKd-1EB3zT1ZEBSOijLloXj_VzFfLDekkcAZVptwT0JQuuhZGK_bMsjFmDsTfhMzJ7_NViJZR36bTSDAPi4dcFRsbrxclBgJr87l"};
 const BOOTHS=[{"id":"council","name":"학생회","topic":"호북상점","place":"3층 배움마당","floors":[3]},{"id":"book","name":"책이음","topic":"공포,미스터리를 도서를 소재로 한 귀신의 집","place":"1층 도서관","floors":[1]},{"id":"teachers","name":"티처스","topic":"가벼운 마음으로 떠나는 학교 탐방과 나만의 팔찌 만들기","place":"1~2층 채움마당","floors":[1,2]},{"id":"cosmos","name":"코스모스","topic":"지구과학 모티브 놀이동산","place":"2층 물리지구과학실1","floors":[2]},{"id":"kaist","name":"카이스트","topic":"공학 놀이공원","place":"2층 물리지구과학실2","floors":[2]},{"id":"sigmas","name":"시그마스팀","topic":"에너지 제로 학교: 전기 배틀","place":"2층 과학동아리실","floors":[2]},{"id":"counsel","name":"상담심리","topic":"타로와 미술심리를 통한 마음힐링","place":"2층 댄스동아리실","floors":[2]},{"id":"biom","name":"바이옴","topic":"바이옴 O2O 연구실: 생명과학 웹 퀴즈 및 현미경 관찰","place":"3층 화학생명과학실1","floors":[3]},{"id":"isomer","name":"아이소머","topic":"과학 원리 기반 음료 제조 체험형 부스","place":"3층 화학생명과학실2","floors":[3]},{"id":"medidict","name":"메디컬딕트","topic":"외과적 상처 봉합의 원리 이해 및 실습","place":"3층 과학동아리실","floors":[3]},{"id":"atrium","name":"아트리움","topic":"나만의 클리커 만들기","place":"3층 미술실","floors":[3]},{"id":"sigma","name":"시그마","topic":"수학 방탈출(피로 물든 선물 상자)","place":"3층 정독실","floors":[3]},{"id":"arch","name":"건축학개론","topic":"과자집 만들기","place":"4층 컴퓨터실2","floors":[4]},{"id":"medicus","name":"메디쿠스","topic":"의료상식 퀴즈를 활용한 방탈출","place":"4층 교과전용실1","floors":[4]},{"id":"forum","name":"포럼","topic":"전쟁 참상 체험을 통한 평화의 중요성 이해하기","place":"4층 교과전용교실2","floors":[4]},{"id":"broadcast","name":"방송부","topic":"사진관","place":"4층 학생휴게실2","floors":[4]},{"id":"comic","name":"만화동아리","topic":"만화 작품 전시","place":"4층 교복보관실","floors":[4]}];
 const NEED=7,KEY="aul2026s",SKEY="aul2026-staff",FKEY="aul2026-try";
 const FILMS=[["미미미누의허수판독기","환승연애","하루하루(빅뱅) 뮤직비디오","2026 밈 모음","인사이드아웃2","약한 영웅","꽃보다 잡초","부산행","꽃보다 잔디","응답하라 1997"],
@@ -284,9 +288,9 @@ function mapSvg(f,only,cap){
   const m=MAP[f],list=BOOTHS.filter(b=>m.booths[b.id]);let h=`<path class="fl" d="M${m.outline.join("L")}Z"/>`,top="";
   for(const r of m.rooms){const[x,y]=mid(r),w=r[2]-r[0],t=r[5]||"";h+=box(r,r[4]);
     if(t){const lat=/^[\d-]+$|^EV$/.test(t);h+=`<text x="${x}" y="${y}" font-size="${Math.min(34,(w-4)/(t.length*(lat?.62:.95))).toFixed(1)}">${t}</text>`}}
-  list.forEach((b,i)=>{const r=m.booths[b.id],[x,y]=mid(r);
+  list.forEach((b,i)=>{const r=m.booths[b.id],[x,y]=mid(r),slim=r[2]-r[0]<62;
     if(only){h+=box(r,b.id===only?"on":"rm");if(b.id===only)top=pinAt(x,y+18);else if(b.id==="council")h+=`<text x="${x}" y="${y}" font-size="34">배움마당</text>`}
-    else{h+=box(r,"on");top+=`<circle class="num" cx="${x}" cy="${y}" r="31"/><text class="n" x="${x}" y="${y+2}" font-size="42">${i+1}</text>`}});
+    else{h+=box(r,"on");top+=`<circle class="num" cx="${x}" cy="${y}" r="${slim?26:31}"/><text class="n" x="${x}" y="${y+2}" font-size="${slim?37:42}">${i+1}</text>`}});
   const sp=m.spots&&m.spots[only];if(sp){h+=sp.rooms.map(r=>box(r,"on")+`<text x="${mid(r)[0]}" y="${mid(r)[1]}" font-size="${Math.min(34,(r[2]-r[0]-6)/3.8).toFixed(1)}" style="fill:#171310;font-weight:800">홈베이스</text>`).join("");top=pinAt(...sp.pin)}
   return `<div class="map"><svg viewBox="${m.view}" role="img" aria-label="${cap}">${h}${top}</svg><p>${cap}</p></div>`}
 $("#floors").innerHTML=["전체","1층","2층","3층","4층"].map((n,i)=>`<button type="button" class="chip hand" data-f="${i}">${n}</button>`).join("");
@@ -298,7 +302,7 @@ function drawBooths(s){
   $("#floormap").innerHTML=floor?mapSvg(floor,null,`${floor}층 부스 위치`):"";
   const nums=floor?BOOTHS.filter(b=>MAP[floor].booths[b.id]).map(b=>b.id):[];
   $("#booths").innerHTML=BOOTHS.filter(b=>!floor||b.floors.includes(floor)).map(b=>{const f=spot(b),n=nums.indexOf(b.id)+1,o=opened===b.id;
-    return `<tr><td>${n?`<span class="no">${n}</span><br>`:""}${b.name}${s.stamps.some(x=>x.id===b.id)?'<img class="got" src="assets/stamp-blue.png" alt="도장 받음">':""}</td><td>${b.topic}</td><td><button type="button" class="go" data-id="${b.id}" aria-expanded="${o}">${b.place.replace("층 ","층<br>")}</button></td></tr>`+(o?`<tr><td colspan="3" class="mapcell">${mapSvg(f,b.id,`${b.name}: ${b.id==="teachers"?"2층 채움마당":b.place}`)}</td></tr>`:"")}).join("")}
+    return `<tr><td>${n?`<span class="no">${n}</span><br>`:""}${b.name}${s.stamps.some(x=>x.id===b.id)?'<img class="got" src="assets/stamp-blue.png" alt="도장 받음">':""}</td><td>${b.topic.replace("O2O",'<span class="latin">O2O</span>')}</td><td><button type="button" class="go" data-id="${b.id}" aria-expanded="${o}">${b.place.replace("층 ","층<br>")}</button></td></tr>`+(o?`<tr><td colspan="3" class="mapcell">${mapSvg(f,b.id,`${b.name}: ${b.id==="teachers"?"2층 채움마당":b.place}`)}</td></tr>`:"")}).join("")}
 
 /* ---------- 스탬프 ---------- */
 let fresh=null;
@@ -313,7 +317,7 @@ function draw(){
   h+=s.redeemed?`<li class="slot on gift${fresh==="council"?" new":""}"><div class="disc"><img src="assets/stamp-pink.png" alt="A.U.L festa 도장"></div>교환권 받음</li>`:`<li class="slot gift"><div class="disc"><img src="assets/stamp-pink.png" alt=""></div>교환권</li>`;
   $("#grid").innerHTML=h;
   const pass=()=>`<div class="pass">${qrSvg(ticketUrl(s))}</div>`;
-  $("#action").innerHTML=left?'<a class="cta" href="#pin">도장 받기</a>':s.redeemed?`<div class="done"><h2>옛날 간식 교환권 받기 완료</h2><p>${clock(s.redeemed)}</p></div><details class="box"><summary>확인 QR 다시 보기</summary>${pass()}</details>`:`<div class="done"><h2>학생회 부스에 이 QR을 보여주세요</h2><p>3층 배움마당에서 확인 후 교환권을 드려요.</p>${pass()}</div><button type="button" class="show" id="mine">교환권을 받았어요</button>`;
+  $("#action").innerHTML=left?'<a class="cta" href="#pin">도장 받기</a><a class="show more" href="#am">부스 목록과 위치 보기</a>':s.redeemed?`<div class="done"><h2>옛날 간식 교환권 받기 완료</h2><p>${clock(s.redeemed)}</p></div><details class="box"><summary>확인 QR 다시 보기</summary>${pass()}</details>`:`<div class="done"><h2>학생회 부스에 이 QR을 보여주세요</h2><p>3층 배움마당에서 확인 후 교환권을 드려요.</p>${pass()}</div><button type="button" class="show" id="mine">교환권을 받았어요</button>`;
   const mine=$("#mine");if(mine)mine.onclick=()=>{if(!confirm("교환권을 실제로 받은 뒤에만 누르세요. 받았나요?"))return;const z=load();z.redeemed=Date.now();if(save(z)){fresh="council";draw();fresh=null}};
   $("#nostore").hidden=canStore();
   const kakao=/KAKAOTALK/i.test(navigator.userAgent);
@@ -385,7 +389,7 @@ function qr(text){
   return M}
 function qrSvg(text){const M=qr(text);let h="";M.forEach((l,y)=>l.forEach((v,x)=>{if(v)h+=`M${x+4} ${y+4}h1v1h-1z`}));
   return `<svg class="qr" viewBox="0 0 45 45" role="img" aria-label="학생회 확인용 QR" shape-rendering="crispEdges"><path d="M0 0h45v45H0z" fill="#fff"/><path d="${h}" fill="#000"/></svg>`}
-const ticketUrl=s=>location.href.split("#")[0]+"#v="+ticket(s);
+const ticketUrl=s=>location.origin+location.pathname+"#v="+ticket(s);
 
 /* ---------- 학생회 확인 화면 ---------- */
 let after=null; // 학생회 로그인 뒤 돌아갈 주소

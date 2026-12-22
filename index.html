@@ -59,9 +59,12 @@ h1:focus{outline:none}
 /* 프로그램 */
 .head{position:relative}
 .head h1 img{width:80%;margin:0 auto}
-.jump{position:sticky!important;top:0;z-index:2;display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;margin:var(--s3) -11px 0;padding:0 11px;background:var(--board) url(assets/board.webp) 0 0/384px}
-.jump a{display:flex;align-items:center;min-height:46px;font-size:1.15rem;text-decoration:underline dashed var(--gold) 2px;text-underline-offset:7px}
-.sec{padding-top:var(--s5);scroll-margin-top:40px}
+.jump{position:sticky!important;top:0;z-index:2;display:grid;grid-template-columns:1.12fr 1fr 1fr 1fr 1.12fr;margin-top:var(--s4);border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--slate)}
+.jump a{display:flex;align-items:center;justify-content:center;min-height:48px;border-bottom:5px solid var(--c);font-size:1.14rem;white-space:nowrap;text-decoration:none}
+.jump a+a{border-left:1px solid rgba(214,224,214,.35)}
+.jump a:active{background:#36564e}
+.jump a:focus-visible{outline-offset:-4px}
+.sec{padding-top:var(--s5);scroll-margin-top:62px}
 .top{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s3)}
 .top h2{flex:0 0 74.5%;display:flex;justify-content:center;align-items:center;height:46px;border-radius:9px}
 .top h2 img{height:25px;width:auto}
@@ -134,8 +137,9 @@ td.mapcell{padding:0}
 /* PIN */
 #pin{text-align:center}
 #pin h1{font-size:1.6rem;font-weight:800;line-height:1.3;margin-bottom:var(--s1)}
-.dots{display:flex;justify-content:center;gap:14px;margin:var(--s4) 0 var(--s2)}
-.dots i{width:18px;height:18px;border-radius:50%;border:2px solid var(--chalk)}
+.dots{display:flex;justify-content:center;gap:8px;margin:var(--s4) 0 var(--s2)}
+.dots i:nth-child(3),.dots i:nth-child(6){margin-right:12px}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--chalk)}
 .dots i.f{background:var(--chalk)}
 .msg{min-height:3.2em;display:grid;place-items:center}
 .msg.bad{color:#ffb4a8}
@@ -154,7 +158,7 @@ nav a:focus-visible{outline-offset:-4px}
 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(hover:hover){.toc a:hover,.jump a:hover{color:var(--gold)}.keys button:not(:disabled):hover{border-color:var(--gold)}.cta:hover{filter:brightness(1.07)}}
 @media(max-width:385px){.go{font-size:.85em}}
-@media(max-width:350px){.go{font-size:.82em}#booths td:first-child{font-size:.88em}table{font-size:1.02rem}.jump a{font-size:1.02rem}.slot{font-size:1rem}}
+@media(max-width:350px){.go{font-size:.82em}#booths td:first-child{font-size:.88em}table{font-size:1.02rem}.jump a{font-size:.95rem}.slot{font-size:1rem}}
 @media(max-height:660px){.keys button{min-height:48px}.keys{gap:8px}.dots{margin:var(--s2) 0 0}#pin{padding-top:var(--s2)}#pin h1{font-size:1.35rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -174,12 +178,13 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 
 <section class="view board" id="am" hidden>
   <div class="head"><h1 tabindex="-1"><img src="assets/t-am.webp" alt="오전 프로그램" width="1268" height="192"></h1></div>
-  <div class="jump hand"><a href="#booth">체험부스</a><a href="#photo">사진관</a><a href="#film">영상제</a><a href="#tree">점등식</a><a href="#esports">e 스포츠</a></div>
+  <div class="jump hand"><a href="#booth" style="--c:var(--purple)">체험부스</a><a href="#photo" style="--c:var(--teal)">사진관</a><a href="#film" style="--c:var(--red)">영상제</a><a href="#tree" style="--c:var(--orange)">점등식</a><a href="#esports" style="--c:var(--green)">e 스포츠</a></div>
   <div class="sec" id="booth" style="padding-top:12px"><div class="top"><h2 style="background:var(--purple)"><img src="assets/b-booth.webp" alt="동아리 체험부스" width="642" height="100"></h2><img src="assets/d-man.webp" alt="" width="224" height="228" style="width:15%"></div>
     <div class="floors" role="group" aria-label="층별로 보기" id="floors"></div><div id="floormap"></div><p class="note" id="maphint" style="margin-bottom:10px;font-size:.95rem">장소를 누르면 지도에서 위치를 볼 수 있어요.</p>
     <table class="hand"><colgroup><col style="width:24%"><col><col style="width:33%"></colgroup><thead><tr><th scope="col">동아리명</th><th scope="col">주제</th><th scope="col">장소</th></tr></thead><tbody id="booths"></tbody></table></div>
   <div class="sec" id="photo"><div class="top"><h2 style="background:var(--teal)"><img src="assets/b-photo.webp" alt="호북이 사진관" width="554" height="102"></h2><img src="assets/d-plus.webp" alt="" width="160" height="140" style="width:12%"></div>
-    <div class="note"><p>다양한 레트로 필터, 프레임을 사용하여 사진을 찍어보세요!</p><ul><li>장소: <span class="mark">3층 장애인 탈의실</span></li><li>주의사항: 인화 사진은 팀당 1장 제공되며, 촬영 부스 안 인원은 최대 5명 입니다.</li></ul></div>
+    <div class="note"><p>다양한 레트로 필터, 프레임을 사용하여 사진을 찍어보세요!</p><ul><li>장소: <span class="mark">3층 탈의실</span></li><li>주의사항: 인화 사진은 팀당 1장 제공되며, 촬영 부스 안 인원은 최대 5명 입니다.</li></ul></div>
+    <button type="button" class="show" data-spot="photo" data-floor="3" data-cap="호북이 사진관: 3층 탈의실 (홈베이스)" aria-expanded="false">지도에서 위치 보기</button><div hidden style="margin-top:12px"></div>
     <div class="art" style="justify-content:flex-end"><img src="assets/d-camera.webp" alt="" width="240" height="192" style="width:19%"></div></div>
   <div class="sec" id="film" style="padding-top:0"><div class="top"><h2 style="background:var(--red)"><img src="assets/b-film.webp" alt="영상제 (호북극장)" width="722" height="108"></h2><img src="assets/d-note.webp" alt="" width="98" height="142" style="width:7%"></div>
     <table class="hand film"><colgroup><col style="width:13%"><col><col style="width:13%"><col></colgroup><thead><tr><th scope="col" aria-label="1학년 반"></th><th scope="col">영상 주제</th><th scope="col" aria-label="2학년 반"></th><th scope="col">영상 주제</th></tr></thead><tbody id="films"></tbody></table></div>
@@ -187,7 +192,7 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
     <ul class="note"><li>점등식 시간: 9시 30~40분</li><li>북트리 전시는 12월 28일 월요일까지 진행합니다.</li></ul></div>
   <div class="sec" id="esports"><div class="top"><h2 class="wide" style="background:var(--green)"><img src="assets/b-esports.webp" alt="e 스포츠 (브롤스타즈 챔피언쉽)" width="1252" height="110"></h2></div>
     <div class="note"><p><span class="mark">1층 위클래스 앞</span> 고3 최강 팀을 가리는 뜨거운 승부가 펼쳐집니다! 1부 예선전을 거쳐 2부 결승전에서 대망의 우승팀을 가립니다. 과연 북면고 최후의 브롤러는 누가 될까요??</p></div>
-    <button type="button" class="show" id="weeBtn" aria-expanded="false">지도에서 위치 보기</button><div id="weeMap" hidden style="margin-top:12px"></div>
+    <button type="button" class="show" data-spot="wee" data-floor="1" data-cap="1층 위클래스 앞" aria-expanded="false">지도에서 위치 보기</button><div hidden style="margin-top:12px"></div>
     <div class="art"><img src="assets/d-star.webp" alt="" width="110" height="112" style="width:10%"><img src="assets/d-game.webp" alt="" width="640" height="284" style="width:52%"></div></div>
 </section>
 
@@ -213,7 +218,7 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 <section class="view board" id="pin" hidden>
   <h1 tabindex="-1" id="pinTitle">스태프 PIN 입력</h1>
   <p id="pinHelp"></p>
-  <div class="dots" id="dots" role="img" aria-label="0자리 입력됨"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="dots" id="dots" role="img" aria-label="0자리 입력됨"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <p class="msg" id="msg" role="status"></p>
   <div class="keys" id="keys"></div>
 </section>
@@ -226,7 +231,7 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 </div></nav>
 <script>
 "use strict";
-const PIN={"salt":"c593042b5834b09aee18e6eccea3dcb2","iter":200000,"map":{"176feaaee0fab73088e9e90698a2d9779ab4f3dc0960476cba3d7706463bfd23":"sigmas","2d9d436a6423a15ebb93bc7444e8b4c6fac3b559a985d6afc621b71ef5541969":"sigma","33aa5302be38c169e031de3d3907f3cb9029e7c404aac26dee6f060a63e9ba1e":"atrium","4c8c5fe7402a32d88368f154b6b6efedad8b03a0bc4614336b2a9a30dbf78018":"medicus","7ba66711b8b170cd7aadfa9f565dd5730b087bc68459cdbda1bd33b71676a433":"broadcast","7c278c7559543cd7fa290fb94042c7390310c166f265c7d97548092066b0d496":"cosmos","813c6df62c2c39a7a4d11d9b39179ebfa020782a86b6627a8d34fce61a888658":"arch","98d76358a4cfc4b310a45c7d2bf96610bfaa0d8e106a407435d54da54917d359":"forum","9924db76b75a68736af913296db45885480c6f080abe0c8c41cc9e1e8311c8fd":"biom","a45f89a87dae4ed547c15367584b53091f2ed6df1a2a3b27605a78a702390bb4":"kaist","b01fc8a10905f7029e87d64bae05911bf344477c341d6db66f0bec088c4b1791":"comic","d1b92785067ecf1c074ea158b5a28694648810dd650eb44bf726fd31993d9d58":"isomer","d51be09bb06687996ff44ff0752d27312f274dbf26328d0fc12a7773691a4396":"book","d747f53ad4241c146d2cab1a309ecad27b462323b7d21485811603bf82d467a7":"reset","d93fa081c36ed11d1c7533b055cad905f746729d556dd09a23c1613fb1794613":"medidict","eccab76cade5472db4cedecb22a28103a9e7a24177daee46ec6385cf92298b73":"council","f2fcfb703994a283d685efef07d64b866f53c146dad467557fa3111b3d6b479c":"teachers","ff73ddb8c30467b8d61dba0ada36c96c0dc185bc7782f0b268715090b038430a":"counsel"}};
+const PIN={"salt":"e6f221b4134e7d1299c860262ef3b50e","iter":600000,"len":10,"map":{"4c2bb61ba16d227260ab5707fd142fd9b2dab4aded762b85e5788473b14eb02e":"counsel","586f5d46aff4fa8a1ec85145678a1b318f415360d370d1023dc3ff0832f44b31":"reset","5908e4e801c3a7ce202ee2fb00b2a82d9023381911dd0fc6f7d4d47b18345a55":"broadcast","7c09f207cb406d68d3a63abca5f9a1862850b4e93cbeb668bc7536b134dba74b":"sigmas","808ebd10292a79e890cb94105e20efcd681a9be18a32ec2b7fd2edfe089d459e":"comic","8c869657a917ea2944d0796f960e2fd031ebd48cea7c6f8310fbe26023c73f29":"forum","9e44e3c658b4316eaf52cabaacbf1d24a8440105fe0d04c591769f1b3f15883f":"council","9fb626390365f7f51508b2c9862c5cd4cf8879c28bab81539dd44002c7163f09":"kaist","a0b51e1102194aaba2c4ff6afaea96ed4b494d12eb23292cbd4aabab748e6dd1":"isomer","a6eb6df661bbce9c98e389d699fbfe8b54a552ec7399936495a2e3d6e8f792c4":"biom","af0cb08e3fa332e0dfe9765e7e86270ee7ab10a5e7871556829a171145f4e0bd":"medicus","b1e90473b60926c140917618073d2317a4f238438abd9e88889ab376383a45b1":"sigma","b448f278d7eba715c111e07bbfae3c73b58e574356a935f19bbc1c9f3d2f209c":"teachers","bea56ea46f4bdd59660810a4d36e0a2b73d99e79cd037a28befc774a145ac105":"cosmos","c4bd3c36cb075e3491e9a64cd990b0b61f6e8fc62c93073b025d8c4e0c8da43c":"medidict","e2051bd8345fc8a340748d7dffc9d2203bc1f698aa790b26d5648a47b10a7863":"atrium","f9db374767b633dafbfc2430501b52ed5040a217e53ee04511c5932ef803e4f6":"book","fd53934d6e8cdce1e320a94c3af336d657fbc1dbc105599326f1e2e3d2c692d4":"arch"}};
 const BOOTHS=[{"id":"council","name":"학생회","topic":"호북상점","place":"3층 배움마당","floors":[3]},{"id":"book","name":"책이음","topic":"공포,미스터리를 도서를 소재로 한 귀신의 집","place":"1층 도서관","floors":[1]},{"id":"teachers","name":"티처스","topic":"가벼운 마음으로 떠나는 학교 탐방과 나만의 팔찌 만들기","place":"1~2층 채움마당","floors":[1,2]},{"id":"cosmos","name":"코스모스","topic":"지구과학 모티브 놀이동산","place":"2층 물리지구과학실1","floors":[2]},{"id":"kaist","name":"카이스트","topic":"공학 놀이공원","place":"2층 물리지구과학실2","floors":[2]},{"id":"sigmas","name":"시그마스팀","topic":"에너지 제로 학교: 전기 배틀","place":"2층 과학동아리실","floors":[2]},{"id":"counsel","name":"상담심리","topic":"타로와 미술심리를 통한 마음힐링","place":"2층 댄스동아리실","floors":[2]},{"id":"biom","name":"바이옴","topic":"바이옴 O2O 연구실: 생명과학 웹 퀴즈 및 현미경 관찰","place":"3층 화학생명과학실1","floors":[3]},{"id":"isomer","name":"아이소머","topic":"과학 원리 기반 음료 제조 체험형 부스","place":"3층 화학생명과학실2","floors":[3]},{"id":"medidict","name":"메디컬딕트","topic":"외과적 상처 봉합의 원리 이해 및 실습","place":"3층 과학동아리실","floors":[3]},{"id":"atrium","name":"아트리움","topic":"나만의 클리커 만들기","place":"3층 미술실","floors":[3]},{"id":"sigma","name":"시그마","topic":"수학 방탈출(피로 물든 선물 상자)","place":"3층 정독실","floors":[3]},{"id":"arch","name":"건축학개론","topic":"과자집 만들기","place":"4층 컴퓨터실2","floors":[4]},{"id":"medicus","name":"메디쿠스","topic":"의료상식 퀴즈를 활용한 방탈출","place":"4층 교과전용실1","floors":[4]},{"id":"forum","name":"포럼","topic":"전쟁 참상 체험을 통한 평화의 중요성 이해하기","place":"4층 교과전용교실2","floors":[4]},{"id":"broadcast","name":"방송부","topic":"사진관","place":"4층 학생휴게실2","floors":[4]},{"id":"comic","name":"만화동아리","topic":"만화 작품 전시","place":"4층 교복보관실","floors":[4]}];
 const NEED=7,KEY="aul2026",FKEY="aul2026-try";
 const FILMS=[["미미미누의허수판독기","환승연애","하루하루(빅뱅) 뮤직비디오","2026 밈 모음","인사이드아웃2","약한 영웅","꽃보다 잡초","부산행","꽃보다 잔디","응답하라 1997"],
@@ -252,7 +257,7 @@ $("#toc").innerHTML=TOC.map(([h,l])=>`<h2><img src="assets/${h[1]==="전"?"t-am"
 $("#films").innerHTML=FILMS[0].map((f,i)=>`<tr><td>1-${i+1}</td><td>${f}</td><td>2-${i+1}</td><td>${FILMS[1][i]}</td></tr>`).join("");
 $("#shows").innerHTML=SHOWS.map(([t,k,x])=>k?`<tr><td>${t}</td><td>${k}</td><td>${x}</td></tr>`:`<tr><td colspan="3">${t}</td></tr>`).join("");
 /* ---------- 지도: 학교 평면도를 바탕으로 부스와 길 찾기에 필요한 곳만 표시 ---------- */
-const MAP={"1":{"view":"-4 57 1126 530","outline":["4 65","1114 65","1114 577","4 577"],"wee":[75,318],"rooms":[[4,65,145,288,"rm","위클래스"],[145,65,204,288,"rm",""],[204,65,276,288,"rm",""],[276,65,349,288,"rm",""],[349,65,401,168,"rm",""],[349,168,401,288,"way","EV"],[401,65,509,288,"way","화장실"],[509,65,572,288,"way","계단"],[708,65,852,376,"rm",""],[852,65,1114,288,"rm","시청각실"],[75,328,204,422,"open","배움마당"],[204,328,276,422,"rm",""],[276,328,349,422,"rm",""],[349,328,425,422,"rm",""],[425,328,572,422,"rm",""],[708,376,780,422,"rm",""],[780,376,852,422,"rm",""],[852,288,913,422,"rm",""],[973,288,1114,328,"way","계단"],[973,328,1114,422,"way","화장실"],[4,462,75,577,"rm",""],[75,462,158,577,"rm",""],[158,462,241,577,"rm",""],[241,462,301,577,"rm",""],[301,462,425,577,"rm",""],[425,462,489,577,"rm",""],[489,462,572,577,"rm",""],[572,462,635,577,"way","현관"],[635,462,721,577,"rm",""],[721,462,780,577,"rm",""],[780,462,877,577,"rm",""],[877,462,973,577,"rm",""],[973,462,1114,577,"rm",""]],"booths":{"book":[572,65,708,288]}},"2":{"view":"52 86 1116 557","outline":["60 194","619 194","619 94","1160 94","1160 635","1000 635","1000 478","809 478","809 556","660 556","660 478","619 478","619 556","60 556","60 447","96 447","96 360","60 360"],"rooms":[[60,194,200,319,"rm",""],[200,194,258,319,"way","계단"],[258,194,317,319,"rm",""],[317,194,402,319,"rm",""],[402,194,453,275,"rm",""],[402,275,453,319,"way","EV"],[453,194,561,319,"way","화장실"],[561,194,619,319,"way","계단"],[619,94,737,162,"rm","도서관"],[737,94,827,162,"way","화장실"],[937,94,991,162,"rm",""],[619,194,737,319,"open",""],[809,194,1001,319,"open","배움마당"],[1060,194,1160,232,"way","계단"],[96,360,200,447,"rm",""],[677,360,809,447,"open",""],[809,360,871,447,"rm","1-7"],[871,360,935,447,"rm","1-8"],[935,360,998,447,"rm","1-9"],[998,360,1060,447,"rm","1-10"],[60,478,181,556,"rm","1-1"],[181,478,302,556,"rm","1-2"],[302,478,423,556,"rm","1-3"],[423,478,543,556,"rm","1-4"],[543,478,619,556,"rm",""],[660,478,734,556,"rm","1-5"],[734,478,809,556,"rm","1-6"],[1000,522,1160,635,"rm","강당"]],"booths":{"teachers":[258,360,487,447],"cosmos":[827,94,937,162],"kaist":[991,94,1103,162],"sigmas":[1103,94,1160,162],"counsel":[1060,232,1160,319]}},"3":{"view":"23 59 1117 545","outline":["31 207","575 207","575 67","1132 67","1132 497","760 497","760 596","616 596","616 497","575 497","575 596","31 596","31 462","66 462","66 394","31 394"],"rooms":[[167,207,223,354,"way","계단"],[223,207,280,354,"rm",""],[363,207,414,304,"rm",""],[363,304,414,354,"way","EV"],[414,207,518,354,"way","화장실"],[518,207,575,354,"way","계단"],[575,67,681,166,"rm",""],[681,67,774,166,"way","화장실"],[896,67,942,166,"rm",""],[575,207,681,354,"open",""],[1009,207,1132,238,"way","계단"],[1009,238,1132,354,"rm",""],[66,394,167,462,"rm",""],[223,394,446,462,"open","햇살마당"],[575,394,760,462,"open",""],[760,394,808,497,"rm",""],[808,394,890,497,"rm","2-7"],[890,394,970,497,"rm","2-8"],[970,394,1051,497,"rm","2-9"],[1051,394,1132,497,"rm","2-10"],[31,497,149,596,"rm","2-1"],[149,497,266,596,"rm","2-2"],[266,497,383,596,"rm","2-3"],[383,497,500,596,"rm","2-4"],[500,497,575,596,"rm",""],[616,497,688,596,"rm","2-5"],[688,497,760,596,"rm","2-6"]],"booths":{"council":[760,207,951,354],"biom":[774,67,896,166],"isomer":[942,67,1075,166],"medidict":[1075,67,1132,166],"atrium":[31,207,167,354],"sigma":[280,207,363,354]}},"4":{"view":"10 49 1116 520","outline":["18 187","558 187","558 57","1118 57","1118 463","740 463","740 561","599 561","599 463","562 463","562 561","18 561","18 435","52 435","52 351","18 351"],"rooms":[[18,187,153,316,"rm","음악실"],[153,187,212,316,"way","계단"],[212,187,267,316,"rm",""],[267,187,349,316,"rm",""],[349,187,399,272,"rm",""],[349,272,399,316,"way","EV"],[399,187,501,316,"way","화장실"],[501,187,558,316,"way","계단"],[671,57,753,151,"way","화장실"],[753,57,790,151,"rm",""],[827,57,920,151,"rm","3-9"],[920,57,1019,151,"rm","3-10"],[1019,57,1118,151,"rm","3-11"],[558,187,671,316,"open",""],[740,187,928,316,"open","하늘마당"],[985,187,1118,217,"way","계단"],[52,351,157,435,"rm",""],[212,351,431,435,"open",""],[558,351,740,435,"open",""],[740,351,790,463,"rm",""],[790,351,872,463,"rm","3-5"],[872,351,955,463,"rm","3-6"],[955,351,1037,463,"rm","3-7"],[1037,351,1118,463,"rm","3-8"],[18,463,135,561,"rm","3-1"],[135,463,256,561,"rm","3-2"],[256,463,372,561,"rm","3-3"],[372,463,489,561,"rm","3-4"],[489,463,562,561,"rm",""]],"booths":{"arch":[558,57,671,151],"medicus":[599,463,669,561],"forum":[669,463,740,561],"broadcast":[790,57,827,151],"comic":[985,217,1118,316]}}};
+const MAP={"1":{"view":"-4 57 1126 530","outline":["4 65","1114 65","1114 577","4 577"],"spots":{"wee":{"pin":[75,318],"rooms":[]}},"rooms":[[4,65,145,288,"rm","위클래스"],[145,65,204,288,"rm",""],[204,65,276,288,"rm",""],[276,65,349,288,"rm",""],[349,65,401,168,"rm",""],[349,168,401,288,"way","EV"],[401,65,509,288,"way","화장실"],[509,65,572,288,"way","계단"],[708,65,852,376,"rm",""],[852,65,1114,288,"rm","시청각실"],[75,328,204,422,"open","배움마당"],[204,328,276,422,"rm",""],[276,328,349,422,"rm",""],[349,328,425,422,"rm",""],[425,328,572,422,"rm",""],[708,376,780,422,"rm",""],[780,376,852,422,"rm",""],[852,288,913,422,"rm",""],[973,288,1114,328,"way","계단"],[973,328,1114,422,"way","화장실"],[4,462,75,577,"rm",""],[75,462,158,577,"rm",""],[158,462,241,577,"rm",""],[241,462,301,577,"rm",""],[301,462,425,577,"rm",""],[425,462,489,577,"rm",""],[489,462,572,577,"rm",""],[572,462,635,577,"way","현관"],[635,462,721,577,"rm",""],[721,462,780,577,"rm",""],[780,462,877,577,"rm",""],[877,462,973,577,"rm",""],[973,462,1114,577,"rm",""]],"booths":{"book":[572,65,708,288]}},"2":{"view":"52 86 1116 557","outline":["60 194","619 194","619 94","1160 94","1160 635","1000 635","1000 478","809 478","809 556","660 556","660 478","619 478","619 556","60 556","60 447","96 447","96 360","60 360"],"rooms":[[60,194,200,319,"rm",""],[200,194,258,319,"way","계단"],[258,194,317,319,"rm",""],[317,194,402,319,"rm",""],[402,194,453,275,"rm",""],[402,275,453,319,"way","EV"],[453,194,561,319,"way","화장실"],[561,194,619,319,"way","계단"],[619,94,737,162,"rm","도서관"],[737,94,827,162,"way","화장실"],[937,94,991,162,"rm",""],[619,194,737,319,"open",""],[809,194,1001,319,"open","배움마당"],[1060,194,1160,232,"way","계단"],[96,360,200,447,"rm",""],[677,360,809,447,"open",""],[809,360,871,447,"rm","1-7"],[871,360,935,447,"rm","1-8"],[935,360,998,447,"rm","1-9"],[998,360,1060,447,"rm","1-10"],[60,478,181,556,"rm","1-1"],[181,478,302,556,"rm","1-2"],[302,478,423,556,"rm","1-3"],[423,478,543,556,"rm","1-4"],[543,478,619,556,"rm",""],[660,478,734,556,"rm","1-5"],[734,478,809,556,"rm","1-6"],[1000,522,1160,635,"rm","강당"]],"booths":{"teachers":[258,360,487,447],"cosmos":[827,94,937,162],"kaist":[991,94,1103,162],"sigmas":[1103,94,1160,162],"counsel":[1060,232,1160,319]}},"3":{"view":"23 59 1117 545","spots":{"photo":{"pin":[628,258],"rooms":[[575,207,681,354]]}},"outline":["31 207","575 207","575 67","1132 67","1132 497","760 497","760 596","616 596","616 497","575 497","575 596","31 596","31 462","66 462","66 394","31 394"],"rooms":[[167,207,223,354,"way","계단"],[223,207,280,354,"rm",""],[363,207,414,304,"rm",""],[363,304,414,354,"way","EV"],[414,207,518,354,"way","화장실"],[518,207,575,354,"way","계단"],[575,67,681,166,"rm",""],[681,67,774,166,"way","화장실"],[896,67,942,166,"rm",""],[575,207,681,354,"open",""],[1009,207,1132,238,"way","계단"],[1009,238,1132,354,"rm",""],[66,394,167,462,"rm",""],[223,394,446,462,"open","햇살마당"],[575,394,760,462,"open",""],[760,394,808,497,"rm",""],[808,394,890,497,"rm","2-7"],[890,394,970,497,"rm","2-8"],[970,394,1051,497,"rm","2-9"],[1051,394,1132,497,"rm","2-10"],[31,497,149,596,"rm","2-1"],[149,497,266,596,"rm","2-2"],[266,497,383,596,"rm","2-3"],[383,497,500,596,"rm","2-4"],[500,497,575,596,"rm",""],[616,497,688,596,"rm","2-5"],[688,497,760,596,"rm","2-6"]],"booths":{"council":[760,207,951,354],"biom":[774,67,896,166],"isomer":[942,67,1075,166],"medidict":[1075,67,1132,166],"atrium":[31,207,167,354],"sigma":[280,207,363,354]}},"4":{"view":"10 49 1116 520","outline":["18 187","558 187","558 57","1118 57","1118 463","740 463","740 561","599 561","599 463","562 463","562 561","18 561","18 435","52 435","52 351","18 351"],"rooms":[[18,187,153,316,"rm","음악실"],[153,187,212,316,"way","계단"],[212,187,267,316,"rm",""],[267,187,349,316,"rm",""],[349,187,399,272,"rm",""],[349,272,399,316,"way","EV"],[399,187,501,316,"way","화장실"],[501,187,558,316,"way","계단"],[671,57,753,151,"way","화장실"],[753,57,790,151,"rm",""],[827,57,920,151,"rm","3-9"],[920,57,1019,151,"rm","3-10"],[1019,57,1118,151,"rm","3-11"],[558,187,671,316,"open",""],[740,187,928,316,"open","하늘마당"],[985,187,1118,217,"way","계단"],[52,351,157,435,"rm",""],[212,351,431,435,"open",""],[558,351,740,435,"open",""],[740,351,790,463,"rm",""],[790,351,872,463,"rm","3-5"],[872,351,955,463,"rm","3-6"],[955,351,1037,463,"rm","3-7"],[1037,351,1118,463,"rm","3-8"],[18,463,135,561,"rm","3-1"],[135,463,256,561,"rm","3-2"],[256,463,372,561,"rm","3-3"],[372,463,489,561,"rm","3-4"],[489,463,562,561,"rm",""]],"booths":{"arch":[558,57,671,151],"medicus":[599,463,669,561],"forum":[669,463,740,561],"broadcast":[790,57,827,151],"comic":[985,217,1118,316]}}};
 let floor=0,opened=null;
 const spot=b=>{const f=Object.keys(MAP).find(f=>MAP[f].booths[b.id]);return f?+f:0};
 const mid=r=>[(r[0]+r[2])/2,(r[1]+r[3])/2];
@@ -263,14 +268,14 @@ function mapSvg(f,only,cap){
   for(const r of m.rooms){const[x,y]=mid(r),w=r[2]-r[0],t=r[5]||"";h+=box(r,r[4]);
     if(t){const lat=/^[\d-]+$|^EV$/.test(t);h+=`<text x="${x}" y="${y}" font-size="${Math.min(34,(w-4)/(t.length*(lat?.62:.95))).toFixed(1)}">${t}</text>`}}
   list.forEach((b,i)=>{const r=m.booths[b.id],[x,y]=mid(r);
-    if(only){h+=box(r,b.id===only?"on":"rm");if(b.id===only)top=pinAt(x,y+18)}
+    if(only){h+=box(r,b.id===only?"on":"rm");if(b.id===only)top=pinAt(x,y+18);else if(b.id==="council")h+=`<text x="${x}" y="${y}" font-size="34">배움마당</text>`}
     else{h+=box(r,"on");top+=`<circle class="num" cx="${x}" cy="${y}" r="31"/><text class="n" x="${x}" y="${y+2}" font-size="42">${i+1}</text>`}});
-  if(only==="wee")top=pinAt(...m.wee);
+  const sp=m.spots&&m.spots[only];if(sp){h+=sp.rooms.map(r=>box(r,"on")+`<text x="${mid(r)[0]}" y="${mid(r)[1]}" font-size="${Math.min(34,(r[2]-r[0]-6)/3.8).toFixed(1)}" style="fill:#171310;font-weight:800">홈베이스</text>`).join("");top=pinAt(...sp.pin)}
   return `<div class="map"><svg viewBox="${m.view}" role="img" aria-label="${cap}">${h}${top}</svg><p>${cap}</p></div>`}
 $("#floors").innerHTML=["전체","1층","2층","3층","4층"].map((n,i)=>`<button type="button" class="chip hand" data-f="${i}">${n}</button>`).join("");
 $("#floors").onclick=e=>{const b=e.target.closest("button");if(b){floor=+b.dataset.f;opened=null;drawBooths(load())}};
 $("#booths").onclick=e=>{const b=e.target.closest(".go");if(!b)return;const id=b.dataset.id;opened=opened===id?null:id;drawBooths(load());$(`.go[data-id="${id}"]`).focus({preventScroll:true})};
-$("#weeBtn").onclick=e=>{const m=$("#weeMap"),o=m.hidden;m.hidden=!o;m.innerHTML=o?mapSvg(1,"wee","1층 위클래스 앞"):"";e.target.setAttribute("aria-expanded",o);e.target.textContent=o?"지도 닫기":"지도에서 위치 보기"};
+$$("[data-spot]").forEach(b=>b.onclick=()=>{const m=b.nextElementSibling,o=m.hidden,d=b.dataset;m.hidden=!o;m.innerHTML=o?mapSvg(+d.floor,d.spot,d.cap):"";b.setAttribute("aria-expanded",o);b.textContent=o?"지도 닫기":"지도에서 위치 보기"});
 function drawBooths(s){
   $$("#floors button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.f===floor));
   $("#floormap").innerHTML=floor?mapSvg(floor,null,`${floor}층 부스 위치`):"";
@@ -315,16 +320,16 @@ function openPin(){pin="";dots();say("");const s=load(),full=s.stamps.length>=NE
   $("#pinHelp").textContent=full?"학생회 부스 스태프에게 휴대폰을 보여주세요.":"부스 담당 스태프에게 휴대폰을 보여주세요.";lockUi()}
 async function digest(p){
   const te=new TextEncoder(),k=await crypto.subtle.importKey("raw",te.encode(p),"PBKDF2",false,["deriveBits"]);
-  const b=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:te.encode(PIN.salt),iterations:PIN.iter},k,256);
+  const b=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-512",salt:te.encode(PIN.salt),iterations:PIN.iter},k,256);
   return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 async function press(k){
   if(k==="x"){location.replace("#stamp");return}
   if(busy||waiting()>0)return;
   if(k==="d"){pin=pin.slice(0,-1);dots();return}
-  if(pin.length>=6)return;
+  if(pin.length>=PIN.len)return;
   if(!pin)say("");
   pin+=k;dots();
-  if(pin.length<6)return;
+  if(pin.length<PIN.len)return;
   busy=true;say("확인하고 있어요");lockUi();
   let id,err=false;
   try{id=PIN.map[await digest(pin)]}catch(e){err=true}

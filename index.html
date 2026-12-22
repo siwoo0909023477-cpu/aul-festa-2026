@@ -122,7 +122,7 @@ td.mapcell{padding:0}
 .new img{animation:press .55s cubic-bezier(.16,1,.3,1) both}
 @keyframes press{0%{transform:scale(2.1) rotate(14deg);opacity:0;filter:blur(5px)}55%{transform:scale(.93) rotate(-7deg);opacity:1;filter:none}100%{transform:rotate(-7deg);opacity:1}}
 .promise{margin-top:var(--s4);text-align:center;color:var(--gold);font-weight:700;font-size:1.06rem;text-wrap:balance}
-.cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;margin-top:var(--s4);border-radius:12px;background:var(--gold);color:var(--deep);font-size:1.2rem;font-weight:800;text-decoration:none}
+.cta{border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;margin-top:var(--s4);border-radius:12px;background:var(--gold);color:var(--deep);font-size:1.2rem;font-weight:800;text-decoration:none}
 .cta:active{background:#c08d2f}
 .cta.pink{background:var(--pink)}
 .box{margin-top:var(--s5)}
@@ -148,6 +148,17 @@ td.mapcell{padding:0}
 .keys button.s{font-size:1.05rem;background:none}
 .keys button:active{background:#4b6c63}
 .keys button:disabled{opacity:.4;cursor:default}
+
+/* 교환 QR, 학생회 확인 */
+.pass{margin:var(--s3) auto 0;max-width:280px;padding:4px;border-radius:9px;background:#fff}
+.qr{display:block;width:100%;height:auto;stroke:none}
+details.box{padding:var(--s3);background:var(--slate)}summary{min-height:32px;cursor:pointer}
+#mine{display:block;width:100%}
+#staff{text-align:center}#staff h1{font-size:1.6rem;font-weight:800;margin-bottom:var(--s3)}
+.verdict{padding:var(--s5) var(--s4);border-radius:12px;background:var(--slate)}
+.verdict h2{font-size:1.6rem;font-weight:800;line-height:1.3;margin-bottom:var(--s2)}
+.verdict.good{background:#bfeccb;color:#0c3a1b}.verdict.bad{background:#a51f1f;color:#fff}.verdict.used{background:#ffe08a;color:#3b2a05}
+.word{margin-top:var(--s5)}.word b{display:block;font-size:1.5rem;color:var(--gold)}
 
 nav{position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--deep);padding-bottom:env(safe-area-inset-bottom)}
 nav::before{content:"";position:absolute;left:0;right:0;top:-6px;height:6px;background:#6b442c url(assets/wood.webp) center/auto 18px repeat-x}
@@ -211,7 +222,7 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
   <p class="promise">각 7개의 동아리 부스에 참여한 후 도장을 받아오면 학생회 부스의 ‘옛날 간식 교환권’을 드립니다!</p>
   <div id="action"></div>
   <div data-kakao></div>
-  <div class="box"><h2 class="hand">도장 받는 방법</h2><ul><li>부스 체험을 마친 뒤 ‘도장 받기’를 누르고 담당 스태프에게 휴대폰을 보여주세요.</li><li>스태프가 PIN을 입력하면 도장이 찍혀요. 같은 부스의 도장은 한 번만 받을 수 있어요.</li><li>도장 7개를 모으면 학생회 부스(3층 배움마당)에서 ‘옛날 간식 교환권’을 받으세요.</li></ul></div>
+  <div class="box"><h2 class="hand">도장 받는 방법</h2><ul><li>부스 체험을 마친 뒤 ‘도장 받기’를 누르고 담당 스태프에게 휴대폰을 보여주세요.</li><li>스태프가 PIN을 입력하면 도장이 찍혀요. 같은 부스의 도장은 한 번만 받을 수 있어요.</li><li>도장 7개를 모으면 QR이 나타나요. 학생회 부스(3층 배움마당)에서 보여주고 ‘옛날 간식 교환권’을 받으세요.</li></ul></div>
   <div class="box"><h2 class="hand">꼭 확인하세요</h2><ul><li>도장은 이 휴대폰의 지금 이 브라우저에만 저장돼요. 끝까지 같은 브라우저로 열어 주세요.</li><li>시크릿 모드를 쓰거나 방문 기록을 지우면 도장이 사라져요.</li></ul></div>
 </section>
 
@@ -222,6 +233,11 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
   <p class="msg" id="msg" role="status"></p>
   <div class="keys" id="keys"></div>
 </section>
+
+<section class="view board" id="staff" hidden>
+  <h1 tabindex="-1">교환권 확인</h1>
+  <div id="verdict" aria-live="polite"></div>
+</section>
 </main>
 <nav aria-label="주요 메뉴"><div>
 <a href="#home" data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>표지</a>
@@ -231,9 +247,9 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 </div></nav>
 <script>
 "use strict";
-const PIN={"salt":"e6f221b4134e7d1299c860262ef3b50e","iter":600000,"len":10,"map":{"4c2bb61ba16d227260ab5707fd142fd9b2dab4aded762b85e5788473b14eb02e":"counsel","586f5d46aff4fa8a1ec85145678a1b318f415360d370d1023dc3ff0832f44b31":"reset","5908e4e801c3a7ce202ee2fb00b2a82d9023381911dd0fc6f7d4d47b18345a55":"broadcast","7c09f207cb406d68d3a63abca5f9a1862850b4e93cbeb668bc7536b134dba74b":"sigmas","808ebd10292a79e890cb94105e20efcd681a9be18a32ec2b7fd2edfe089d459e":"comic","8c869657a917ea2944d0796f960e2fd031ebd48cea7c6f8310fbe26023c73f29":"forum","9e44e3c658b4316eaf52cabaacbf1d24a8440105fe0d04c591769f1b3f15883f":"council","9fb626390365f7f51508b2c9862c5cd4cf8879c28bab81539dd44002c7163f09":"kaist","a0b51e1102194aaba2c4ff6afaea96ed4b494d12eb23292cbd4aabab748e6dd1":"isomer","a6eb6df661bbce9c98e389d699fbfe8b54a552ec7399936495a2e3d6e8f792c4":"biom","af0cb08e3fa332e0dfe9765e7e86270ee7ab10a5e7871556829a171145f4e0bd":"medicus","b1e90473b60926c140917618073d2317a4f238438abd9e88889ab376383a45b1":"sigma","b448f278d7eba715c111e07bbfae3c73b58e574356a935f19bbc1c9f3d2f209c":"teachers","bea56ea46f4bdd59660810a4d36e0a2b73d99e79cd037a28befc774a145ac105":"cosmos","c4bd3c36cb075e3491e9a64cd990b0b61f6e8fc62c93073b025d8c4e0c8da43c":"medidict","e2051bd8345fc8a340748d7dffc9d2203bc1f698aa790b26d5648a47b10a7863":"atrium","f9db374767b633dafbfc2430501b52ed5040a217e53ee04511c5932ef803e4f6":"book","fd53934d6e8cdce1e320a94c3af336d657fbc1dbc105599326f1e2e3d2c692d4":"arch"}};
+const PIN={"salt":"e6f221b4134e7d1299c860262ef3b50e","iter":600000,"len":10,"map":{"4c2bb61ba16d227260ab5707fd142fd9b2dab4aded762b85e5788473b14eb02e":"counsel","586f5d46aff4fa8a1ec85145678a1b318f415360d370d1023dc3ff0832f44b31":"reset","5908e4e801c3a7ce202ee2fb00b2a82d9023381911dd0fc6f7d4d47b18345a55":"broadcast","7c09f207cb406d68d3a63abca5f9a1862850b4e93cbeb668bc7536b134dba74b":"sigmas","808ebd10292a79e890cb94105e20efcd681a9be18a32ec2b7fd2edfe089d459e":"comic","8c869657a917ea2944d0796f960e2fd031ebd48cea7c6f8310fbe26023c73f29":"forum","9e44e3c658b4316eaf52cabaacbf1d24a8440105fe0d04c591769f1b3f15883f":"council","9fb626390365f7f51508b2c9862c5cd4cf8879c28bab81539dd44002c7163f09":"kaist","a0b51e1102194aaba2c4ff6afaea96ed4b494d12eb23292cbd4aabab748e6dd1":"isomer","a6eb6df661bbce9c98e389d699fbfe8b54a552ec7399936495a2e3d6e8f792c4":"biom","af0cb08e3fa332e0dfe9765e7e86270ee7ab10a5e7871556829a171145f4e0bd":"medicus","b1e90473b60926c140917618073d2317a4f238438abd9e88889ab376383a45b1":"sigma","b448f278d7eba715c111e07bbfae3c73b58e574356a935f19bbc1c9f3d2f209c":"teachers","bea56ea46f4bdd59660810a4d36e0a2b73d99e79cd037a28befc774a145ac105":"cosmos","c4bd3c36cb075e3491e9a64cd990b0b61f6e8fc62c93073b025d8c4e0c8da43c":"medidict","e2051bd8345fc8a340748d7dffc9d2203bc1f698aa790b26d5648a47b10a7863":"atrium","f9db374767b633dafbfc2430501b52ed5040a217e53ee04511c5932ef803e4f6":"book","fd53934d6e8cdce1e320a94c3af336d657fbc1dbc105599326f1e2e3d2c692d4":"arch"},"vault":"_tv-1ScgtRGn3wnbexYe3ZEFSnAZoQNlQYB_fyVDkDf-DOj9x0LlhPYcRw9Ocw4eevEo1TZ7VSwuwVR-b6Xud09lYwD8wK6t3n9wSfBmcUD-kx1wsjcYwt66VvjNPden-WxdEVHUP06KPlzOSJW35NpaD6iuw4s3Q-8QR23KxxAHgeIIGLNXiGoYGfGSuxp2d3pWER0Q2xEYXukTLYHxjzFO7dNRTVymdwX9i9wPTxHBACcPTxj0PdZLVy16am9onKYSg89GW9VLZKi5ueikzNUkQDHz_z3rB_yJyg-PS6Sqfkwh1pK0AVpT4wQvwBz6F7hQgYSDXPTEHwjmmKJWf1trhUVG2JSzwgr6nXEG6kMvPSg93qAXQy3g15u0tumqHlH-tGHcUGY_fHg3U9Wbo2iYjlTIEdwzjRwE6Yz_yQp_6y48fHwbai2kqeDN2IcarEKNHhKju0zz3GOs0Sg-a9Sw9m8sVRSHutGxofwD-thy8B6wqCQHjeeSJ3rgFAOhPnDqkkfzGof1M7FbPso0A9TFrjputtDvbJgRjBx-XS6QZdAxQUHiiTg1-RqXWQOraXvojyHkp_g6tteQMYJN4R4fbic7CvHGJxEzcrCI4t1K-oCteO1QL08zKceKamG7VkWvkj3tzTHyFDPfTUBRBkSLUteIFBpXv2cNKL-3AP3Z8yzUDfMe7NYSny7PRo7trA-N_hrCtlxe77DJ"};
 const BOOTHS=[{"id":"council","name":"학생회","topic":"호북상점","place":"3층 배움마당","floors":[3]},{"id":"book","name":"책이음","topic":"공포,미스터리를 도서를 소재로 한 귀신의 집","place":"1층 도서관","floors":[1]},{"id":"teachers","name":"티처스","topic":"가벼운 마음으로 떠나는 학교 탐방과 나만의 팔찌 만들기","place":"1~2층 채움마당","floors":[1,2]},{"id":"cosmos","name":"코스모스","topic":"지구과학 모티브 놀이동산","place":"2층 물리지구과학실1","floors":[2]},{"id":"kaist","name":"카이스트","topic":"공학 놀이공원","place":"2층 물리지구과학실2","floors":[2]},{"id":"sigmas","name":"시그마스팀","topic":"에너지 제로 학교: 전기 배틀","place":"2층 과학동아리실","floors":[2]},{"id":"counsel","name":"상담심리","topic":"타로와 미술심리를 통한 마음힐링","place":"2층 댄스동아리실","floors":[2]},{"id":"biom","name":"바이옴","topic":"바이옴 O2O 연구실: 생명과학 웹 퀴즈 및 현미경 관찰","place":"3층 화학생명과학실1","floors":[3]},{"id":"isomer","name":"아이소머","topic":"과학 원리 기반 음료 제조 체험형 부스","place":"3층 화학생명과학실2","floors":[3]},{"id":"medidict","name":"메디컬딕트","topic":"외과적 상처 봉합의 원리 이해 및 실습","place":"3층 과학동아리실","floors":[3]},{"id":"atrium","name":"아트리움","topic":"나만의 클리커 만들기","place":"3층 미술실","floors":[3]},{"id":"sigma","name":"시그마","topic":"수학 방탈출(피로 물든 선물 상자)","place":"3층 정독실","floors":[3]},{"id":"arch","name":"건축학개론","topic":"과자집 만들기","place":"4층 컴퓨터실2","floors":[4]},{"id":"medicus","name":"메디쿠스","topic":"의료상식 퀴즈를 활용한 방탈출","place":"4층 교과전용실1","floors":[4]},{"id":"forum","name":"포럼","topic":"전쟁 참상 체험을 통한 평화의 중요성 이해하기","place":"4층 교과전용교실2","floors":[4]},{"id":"broadcast","name":"방송부","topic":"사진관","place":"4층 학생휴게실2","floors":[4]},{"id":"comic","name":"만화동아리","topic":"만화 작품 전시","place":"4층 교복보관실","floors":[4]}];
-const NEED=7,KEY="aul2026",FKEY="aul2026-try";
+const NEED=7,KEY="aul2026s",SKEY="aul2026-staff",FKEY="aul2026-try";
 const FILMS=[["미미미누의허수판독기","환승연애","하루하루(빅뱅) 뮤직비디오","2026 밈 모음","인사이드아웃2","약한 영웅","꽃보다 잡초","부산행","꽃보다 잔디","응답하라 1997"],
 ["상식을 찾아서","숏박스(이진)","바람","타이타닉","극한직업","8번출구","2026 유행 모음집","기리고","태양의후예","Candy 뮤직비디오<br>(H.O.T.,<wbr>NCT&nbsp;DREAM)"]];
 const SHOWS=[["1학년 2반","댄스","Must have love 외 2곡"],["행복한 크리스마스","노래","행복한 나를"],["영상제 우수작 시상"],["이든","밴드","혜성, 이밤이 지나면"],["일반밴드","밴드","Until I found You, Shut up and dance"],["ORB","밴드","항해, stand up"],["Team Musical","뮤지컬","죽음의 게임"],["Flame","댄스","Any motion 외 2곡"],["Special Stage"]];
@@ -242,10 +258,11 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const ARROW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
 
 /* ---------- 저장 ---------- */
+const CLUBS=BOOTHS.filter(b=>b.id!=="council").map(b=>b.id);
 function load(){
   let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-  const out={stamps:[],redeemed:null};
-  if(s&&Array.isArray(s.stamps))for(const x of s.stamps)if(x&&BOOTHS.some(b=>b.id===x.id&&b.id!=="council")&&!out.stamps.some(y=>y.id===x.id)&&out.stamps.length<NEED)out.stamps.push(x);
+  const out={dev:null,stamps:[],redeemed:null};
+  if(s&&/^[\w-]{11}$/.test(s.dev)&&Array.isArray(s.stamps)){out.dev=s.dev;for(const x of s.stamps)if(x&&CLUBS.includes(x.id)&&/^[\w-]{22}$/.test(x.k)&&!out.stamps.some(y=>y.id===x.id)&&out.stamps.length<NEED)out.stamps.push(x)}
   if(s&&s.redeemed&&out.stamps.length>=NEED)out.redeemed=s.redeemed;
   return out}
 function save(s){try{const v=JSON.stringify(s);localStorage.setItem(KEY,v);return localStorage.getItem(KEY)===v}catch(e){return false}}
@@ -295,7 +312,9 @@ function draw(){
     h+=b?`<li class="slot on${fresh===b.id?" new":""}"><div class="disc"><img src="assets/stamp-blue.png" alt="도장"></div>${b.name}</li>`:`<li class="slot"><div class="disc"><img src="assets/stamp-blue.png" alt=""></div><span class="empty">빈 칸</span></li>`}
   h+=s.redeemed?`<li class="slot on gift${fresh==="council"?" new":""}"><div class="disc"><img src="assets/stamp-pink.png" alt="A.U.L festa 도장"></div>교환권 받음</li>`:`<li class="slot gift"><div class="disc"><img src="assets/stamp-pink.png" alt=""></div>교환권</li>`;
   $("#grid").innerHTML=h;
-  $("#action").innerHTML=s.redeemed?`<div class="done"><h2>옛날 간식 교환권 받기 완료</h2><p>${clock(s.redeemed)}</p></div>`:left?'<a class="cta" href="#pin">도장 받기</a>':'<a class="cta pink" href="#pin">학생회 부스에서 교환권 받기</a>';
+  const pass=()=>`<div class="pass">${qrSvg(ticketUrl(s))}</div>`;
+  $("#action").innerHTML=left?'<a class="cta" href="#pin">도장 받기</a>':s.redeemed?`<div class="done"><h2>옛날 간식 교환권 받기 완료</h2><p>${clock(s.redeemed)}</p></div><details class="box"><summary>확인 QR 다시 보기</summary>${pass()}</details>`:`<div class="done"><h2>학생회 부스에 이 QR을 보여주세요</h2><p>3층 배움마당에서 확인 후 교환권을 드려요.</p>${pass()}</div><button type="button" class="show" id="mine">교환권을 받았어요</button>`;
+  const mine=$("#mine");if(mine)mine.onclick=()=>{if(!confirm("교환권을 실제로 받은 뒤에만 누르세요. 받았나요?"))return;const z=load();z.redeemed=Date.now();if(save(z)){fresh="council";draw();fresh=null}};
   $("#nostore").hidden=canStore();
   const kakao=/KAKAOTALK/i.test(navigator.userAgent);
   $$("[data-kakao]").forEach(e=>{e.innerHTML=!kakao||s.redeemed?"":n?'<p class="alert">도장이 이 카카오톡 창에 저장되어 있어요. 다음에도 카카오톡에서 같은 링크로 열어 주세요.</p>':`<p class="alert">카카오톡 안에서는 도장을 다시 찾기 어려울 수 있어요. 도장을 받기 전에 기본 브라우저로 열어 주세요.<br><a href="kakaotalk://web/openExternal?url=${encodeURIComponent(location.href.split("#")[0]+"#stamp")}">기본 브라우저로 열기</a></p>`})}
@@ -315,15 +334,91 @@ function lockUi(){
   $$("#keys button").forEach(b=>{if(b.dataset.k!=="x")b.disabled=lock});
   if(w>0){say(`PIN이 여러 번 틀렸어요. ${w}초 뒤에 다시 입력해 주세요.`,true);timer=setTimeout(lockUi,500)}
   else if(!busy&&/초 뒤/.test($("#msg").textContent))say("")}
-function openPin(){pin="";dots();say("");const s=load(),full=s.stamps.length>=NEED;
-  $("#pinTitle").textContent=full?"학생회 PIN 입력":"스태프 PIN 입력";
-  $("#pinHelp").textContent=full?"학생회 부스 스태프에게 휴대폰을 보여주세요.":"부스 담당 스태프에게 휴대폰을 보여주세요.";lockUi()}
-async function digest(p){
-  const te=new TextEncoder(),k=await crypto.subtle.importKey("raw",te.encode(p),"PBKDF2",false,["deriveBits"]);
-  const b=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-512",salt:te.encode(PIN.salt),iterations:PIN.iter},k,256);
-  return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function openPin(){pin="";dots();say("");
+  $("#pinTitle").textContent=after?"학생회 PIN 입력":"스태프 PIN 입력";
+  $("#pinHelp").textContent=after?"학생회 휴대폰에서만 입력하세요.":"부스 담당 스태프에게 휴대폰을 보여주세요.";lockUi()}
+const enc=new TextEncoder();
+const b64=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const unb64=t=>Uint8Array.from(atob(t.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+/* PIN에서 64바이트를 뽑는다. 앞 32바이트는 부스 확인용(공개), 뒤 32바이트는 서명 열쇠(비공개)이며 앞부분으로 뒷부분을 알 수 없다. */
+async function derive(p){
+  const k=await crypto.subtle.importKey("raw",enc.encode(p),"PBKDF2",false,["deriveBits"]);
+  const u=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-512",salt:enc.encode(PIN.salt),iterations:PIN.iter},k,512));
+  return{check:[...u.slice(0,32)].map(x=>x.toString(16).padStart(2,"0")).join(""),key:u.slice(32)}}
+/* 도장 서명: 부스 열쇠로 (이 휴대폰 번호 + 부스)를 서명한다. 다른 휴대폰이나 다른 부스에는 쓸 수 없다. */
+async function sign(key,dev,id){
+  const k=await crypto.subtle.importKey("raw",key,{name:"HMAC",hash:"SHA-512"},false,["sign"]);
+  return new Uint8Array(await crypto.subtle.sign("HMAC",k,enc.encode(`aul2026|${dev}|${id}`))).slice(0,16)}
+function ticket(s){ // 휴대폰 번호 8 + 부스 목록 2 + 서명 7개를 합친 값 16바이트
+  const t=new Uint8Array(26);t.set(unb64(s.dev));let m=0;
+  for(const x of s.stamps){m|=1<<CLUBS.indexOf(x.id);unb64(x.k).forEach((v,i)=>t[10+i]^=v)}
+  t[8]=m>>8;t[9]=m&255;return b64(t)}
+async function verify(code,keys){
+  let t;try{t=unb64(code)}catch(e){return null}
+  if(t.length!==26)return null;
+  const dev=b64(t.slice(0,8)),m=t[8]<<8|t[9],ids=CLUBS.filter((_,i)=>m>>i&1);
+  if(ids.length!==NEED)return null;
+  const sum=new Uint8Array(16);
+  for(const id of ids)(await sign(unb64(keys[CLUBS.indexOf(id)]),dev,id)).forEach((v,i)=>sum[i]^=v);
+  return sum.every((v,i)=>v===t[10+i])?{dev,ids}:null}
+
+/* ---------- QR: 버전 5, 오류 정정 L, 바이트 모드 (최대 106자) ---------- */
+function qr(text){
+  const N=37,d=enc.encode(text);if(d.length>106)throw Error("QR 길이");
+  let bits="0100"+d.length.toString(2).padStart(8,"0")+[...d].map(x=>x.toString(2).padStart(8,"0")).join("")+"0000";
+  const D=bits.match(/.{8}/g).map(x=>parseInt(x,2));for(let i=0;D.length<108;i++)D.push(i%2?17:236);
+  const mul=(a,b)=>{let z=0;for(let i=7;i>=0;i--){z=z<<1^(z>>7)*285;z^=(b>>i&1)*a}return z};
+  let g=Array(26).fill(0);g[25]=1;let root=1;
+  for(let i=0;i<26;i++){for(let j=0;j<26;j++){g[j]=mul(g[j],root);if(j<25)g[j]^=g[j+1]}root=mul(root,2)}
+  let e=Array(26).fill(0);for(const x of D){const f=x^e.shift();e.push(0);g.forEach((c,i)=>e[i]^=mul(c,f))}
+  const M=[...Array(N)].map(()=>Array(N).fill(0)),F=[...Array(N)].map(()=>Array(N).fill(false));
+  const put=(x,y,v)=>{if(x>=0&&y>=0&&x<N&&y<N){M[y][x]=v?1:0;F[y][x]=true}};
+  for(let i=0;i<N;i++){put(6,i,i%2===0);put(i,6,i%2===0)}
+  for(const[cx,cy]of[[3,3],[N-4,3],[3,N-4]])for(let y=-4;y<=4;y++)for(let x=-4;x<=4;x++){const m=Math.max(Math.abs(x),Math.abs(y));put(cx+x,cy+y,m!==2&&m!==4)}
+  for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++)put(30+x,30+y,Math.max(Math.abs(x),Math.abs(y))!==1);
+  const f=0b111011111000100,b=i=>f>>i&1; // 오류 정정 L, 마스크 0
+  for(let i=0;i<6;i++)put(8,i,b(i));put(8,7,b(6));put(8,8,b(7));put(7,8,b(8));for(let i=9;i<15;i++)put(14-i,8,b(i));
+  for(let i=0;i<8;i++)put(N-1-i,8,b(i));for(let i=8;i<15;i++)put(8,N-15+i,b(i));put(8,N-8,1);
+  const A=[...D,...e];let n=0;
+  for(let r=N-1;r>=1;r-=2){if(r===6)r=5;for(let v=0;v<N;v++)for(let j=0;j<2;j++){const x=r-j,y=(r+1&2)===0?N-1-v:v;
+    if(!F[y][x]){const bit=n<A.length*8?A[n>>3]>>7-(n&7)&1:0;n++;M[y][x]=bit^((x+y)%2===0?1:0)}}}
+  return M}
+function qrSvg(text){const M=qr(text);let h="";M.forEach((l,y)=>l.forEach((v,x)=>{if(v)h+=`M${x+4} ${y+4}h1v1h-1z`}));
+  return `<svg class="qr" viewBox="0 0 45 45" role="img" aria-label="학생회 확인용 QR" shape-rendering="crispEdges"><path d="M0 0h45v45H0z" fill="#fff"/><path d="${h}" fill="#000"/></svg>`}
+const ticketUrl=s=>location.href.split("#")[0]+"#v="+ticket(s);
+
+/* ---------- 학생회 확인 화면 ---------- */
+let after=null; // 학생회 로그인 뒤 돌아갈 주소
+function staff(){try{const v=JSON.parse(localStorage.getItem(SKEY));return v&&v.keys&&v.keys.length===CLUBS.length?v:null}catch(e){return null}}
+function setStaff(v){try{localStorage.setItem(SKEY,JSON.stringify(v));return true}catch(e){return false}}
+async function login(key){
+  const k=await crypto.subtle.importKey("raw",key,"AES-GCM",false,["decrypt"]),v=unb64(PIN.vault);
+  const u=new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:v.slice(0,12)},k,v.slice(12)));
+  const old=(()=>{try{return JSON.parse(localStorage.getItem(SKEY+"-log"))||{}}catch(e){return{}}})();
+  const w=["노랑","파랑","초록","보라","하양","분홍","주황","검정"],a=["호랑이","고양이","토끼","다람쥐","펭귄","부엉이","고래","사슴"],n=crypto.getRandomValues(new Uint8Array(3));
+  return setStaff({keys:CLUBS.map((_,i)=>b64(u.slice(i*32,i*32+32))),word:`${w[n[0]%8]} ${a[n[1]%8]} ${n[2]%90+10}`,log:old})}
+async function drawCheck(){
+  const el=$("#verdict"),s=staff(),code=location.hash.startsWith("#v=")?location.hash.slice(3):"";
+  if(!s){after=location.hash;el.innerHTML='<p>교환권을 주는 학생회 스태프만 쓰는 화면이에요.</p><a class="cta" href="#pin">학생회 PIN 입력</a>';return}
+  const total=()=>Object.keys(staff().log).length;
+  const foot=()=>`<p class="word">이 기기의 확인 문구<b>${s.word}</b>지금까지 지급 ${total()}명</p><button type="button" class="show" id="logout">학생회 기기 해제</button>`;
+  let h="";
+  if(!code)h='<div class="verdict"><h2>준비됐어요</h2><p>이 휴대폰의 기본 카메라로 학생의 QR을 찍으세요.</p></div>';
+  else{
+    const v=await verify(code,s.keys).catch(()=>null);
+    if(location.hash!=="#v="+code)return;
+    if(!v)h='<div class="verdict bad"><h2>가짜이거나 잘못된 QR</h2><p>교환권을 주지 마세요. 다시 찍어도 같으면 총괄 담당자에게 알려 주세요.</p></div>';
+    else if(s.log[v.dev])h=`<div class="verdict used"><h2>이미 지급한 QR</h2><p>${clock(s.log[v.dev])}에 교환권을 줬어요.</p></div>`;
+    else h=`<div class="verdict good"><h2>진짜 도장 7개 확인</h2><p>${v.ids.map(i=>BOOTHS.find(b=>b.id===i).name).join(", ")}</p></div><button type="button" class="cta" id="give" data-dev="${v.dev}">교환권 지급 완료</button>`}
+  el.innerHTML=h+foot();
+  const g=$("#give");if(g)g.onclick=()=>{const n=staff();if(!n)return drawCheck();if(!n.log[g.dataset.dev])n.log[g.dataset.dev]=Date.now();
+    if(setStaff(n)){try{localStorage.setItem(SKEY+"-log",JSON.stringify(n.log))}catch(e){}el.innerHTML=`<div class="verdict good"><h2>지급 기록 완료</h2><p>교환권을 건네주세요. 다음 학생의 QR을 찍으면 돼요.</p></div>`+foot();bind()}
+    else alert("기록하지 못했어요. 시크릿 모드를 끄고 다시 열어 주세요.")};
+  function bind(){$("#logout").onclick=()=>{if(confirm("이 기기를 학생회 기기에서 해제할까요? 지급 기록은 남아요.")){localStorage.removeItem(SKEY);location.hash="#home"}}}
+  bind()}
+
 async function press(k){
-  if(k==="x"){location.replace("#stamp");return}
+  if(k==="x"){const b=after;after=null;location.replace(b?"#home":"#stamp");return}
   if(busy||waiting()>0)return;
   if(k==="d"){pin=pin.slice(0,-1);dots();return}
   if(pin.length>=PIN.len)return;
@@ -331,23 +426,25 @@ async function press(k){
   pin+=k;dots();
   if(pin.length<PIN.len)return;
   busy=true;say("확인하고 있어요");lockUi();
-  let id,err=false;
-  try{id=PIN.map[await digest(pin)]}catch(e){err=true}
+  let id,key,err=false;
+  try{const r=await derive(pin);id=PIN.map[r.check];key=r.key}catch(e){err=true}
   busy=false;pin="";dots();
   if($("#pin").hidden)return;
   if(err)say("이 브라우저에서는 PIN을 확인할 수 없어요. Safari나 Chrome으로 열어 주세요.",true);
   else if(!id){const t=tries();t.n++;if(t.n>=5){t.n=0;t.until=Date.now()+30000}setTries(t);say("PIN이 맞지 않아요. 다시 입력해 주세요.",true)}
-  else{setTries({n:0,until:0});accept(id)}
+  else{setTries({n:0,until:0});try{await accept(id,key)}catch(e){say("처리하지 못했어요. 다시 입력해 주세요.",true)}}
   lockUi()}
-function accept(id){
+async function accept(id,key){
+  if(after){if(id!=="council")return say("학생회 PIN이 아니에요.",true);
+    if(!await login(key))return say("이 브라우저에는 저장할 수 없어요. 시크릿 모드를 끄고 다시 열어 주세요.",true);
+    const b=after;after=null;location.replace(b);return}
   const s=load(),n=s.stamps.length;
-  if(id==="reset"){if(confirm("이 휴대폰의 도장을 모두 지울까요? 되돌릴 수 없어요.")){if(save({stamps:[],redeemed:null}))finish(null);else say("지우지 못했어요. 다시 시도해 주세요.",true)}return}
-  if(s.redeemed)return say("이미 교환권을 받은 도장판이에요.",true);
-  if(id==="council"){if(n<NEED)return say(`도장이 ${NEED-n}개 더 필요해요. 7개를 모으면 교환권을 받을 수 있어요.`,true);s.redeemed=Date.now()}
-  else{
-    if(s.stamps.some(x=>x.id===id))return say(`${BOOTHS.find(b=>b.id===id).name} 도장은 이미 받았어요.`,true);
-    if(n>=NEED)return say("도장 7개를 모두 모았어요. 학생회 부스로 가세요.",true);
-    s.stamps.push({id,t:Date.now()})}
+  if(id==="council")return say("학생회 PIN은 학생회 휴대폰에서만 입력하세요. 학생 휴대폰에는 필요 없어요.",true);
+  if(id==="reset"){if(confirm("이 휴대폰의 도장을 모두 지울까요? 되돌릴 수 없어요.")){if(save({dev:null,stamps:[],redeemed:null}))finish(null);else say("지우지 못했어요. 다시 시도해 주세요.",true)}return}
+  if(s.stamps.some(x=>x.id===id))return say(`${BOOTHS.find(b=>b.id===id).name} 도장은 이미 받았어요.`,true);
+  if(n>=NEED)return say("도장 7개를 모두 모았어요. 학생회 부스로 가세요.",true);
+  if(!s.dev)s.dev=b64(crypto.getRandomValues(new Uint8Array(8)));
+  s.stamps.push({id,t:Date.now(),k:b64(await sign(key,s.dev,id))});
   if(!save(s))return say("도장을 저장하지 못했어요. 시크릿 모드를 끄고 다시 열어 주세요.",true);
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
   if(navigator.vibrate)navigator.vibrate(60);
@@ -355,13 +452,14 @@ function accept(id){
 function finish(id){fresh=id;location.replace("#stamp")}
 
 /* ---------- 화면 이동 ---------- */
-const VIEWS=["home","am","pm","stamp","pin"];
+const VIEWS=["home","am","pm","stamp","pin","staff"];
 function route(first){
-  const h=location.hash.slice(1),el=h&&document.getElementById(h),view=VIEWS.includes(h)?h:(el&&el.closest(".view")||{}).id||"home";
+  const h=location.hash.slice(1),el=h&&document.getElementById(h),view=h.startsWith("v=")?"staff":VIEWS.includes(h)?h:(el&&el.closest(".view")||{}).id||"home";
   const changed=$("#"+view).hidden;
   VIEWS.forEach(v=>$("#"+v).hidden=v!==view);
   $$("nav a").forEach(a=>a.dataset.v===(view==="pin"?"stamp":view)?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   draw();fresh=null;
+  if(view==="staff"){after=null;drawCheck()}else if(view!=="pin")after=null;
   if(view==="pin")openPin();else{clearTimeout(timer);pin=""}
   if(el&&!VIEWS.includes(h))el.scrollIntoView();
   else if(changed){scrollTo(0,0);if(first!==true){const t=$("#"+view+" h1");if(!t.hidden)t.focus({preventScroll:true})}}}

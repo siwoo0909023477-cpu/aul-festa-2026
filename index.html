@@ -13,6 +13,7 @@
 <link rel="icon" href="assets/stamp-pink.png">
 <link rel="apple-touch-icon" href="assets/stamp-pink.png">
 <link rel="preload" href="assets/cover.webp" as="image">
+<script>addEventListener("error",e=>{const i=e.target;if(i.tagName!=="IMG")return;const n=+(i.dataset.retry||0);if(n>3)return;i.dataset.retry=n+1;setTimeout(()=>{i.src=i.src.split("?")[0]+"?r="+(n+1)},800*2**n*(.5+Math.random()))},true)</script>
 <style>
 @font-face{font-family:Hand;src:url(assets/hand.woff) format("woff");font-display:swap}
 @font-face{font-family:Hand;src:url(assets/digit.woff) format("woff");font-display:swap;unicode-range:U+30-39}
@@ -162,6 +163,7 @@ details.box{padding:var(--s3);background:var(--slate)}summary{min-height:32px;cu
 .verdict{padding:var(--s5) var(--s4);border-radius:12px;background:var(--slate)}
 .verdict h2{font-size:1.6rem;font-weight:800;line-height:1.3;margin-bottom:var(--s2)}
 .verdict.good{background:#bfeccb;color:#0c3a1b}.verdict.bad{background:#a51f1f;color:#fff}.verdict.used{background:#ffe08a;color:#3b2a05}
+.desks{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin-top:var(--s4)}.desks .show{width:100%;margin:0}.desks .show:first-child{grid-column:1/-1}
 .word{margin-top:var(--s5)}.word b{display:block;font-size:1.5rem;color:var(--gold)}
 
 nav{position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--deep);padding-bottom:env(safe-area-inset-bottom)}
@@ -251,7 +253,7 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 </div></nav>
 <script>
 "use strict";
-const PIN={"salt":"e6f221b4134e7d1299c860262ef3b50e","iter":600000,"len":10,"map":{"4c2bb61ba16d227260ab5707fd142fd9b2dab4aded762b85e5788473b14eb02e":"counsel","586f5d46aff4fa8a1ec85145678a1b318f415360d370d1023dc3ff0832f44b31":"reset","5908e4e801c3a7ce202ee2fb00b2a82d9023381911dd0fc6f7d4d47b18345a55":"broadcast","7c09f207cb406d68d3a63abca5f9a1862850b4e93cbeb668bc7536b134dba74b":"sigmas","808ebd10292a79e890cb94105e20efcd681a9be18a32ec2b7fd2edfe089d459e":"comic","8c869657a917ea2944d0796f960e2fd031ebd48cea7c6f8310fbe26023c73f29":"forum","9fb626390365f7f51508b2c9862c5cd4cf8879c28bab81539dd44002c7163f09":"kaist","a0b51e1102194aaba2c4ff6afaea96ed4b494d12eb23292cbd4aabab748e6dd1":"isomer","a6eb6df661bbce9c98e389d699fbfe8b54a552ec7399936495a2e3d6e8f792c4":"biom","a8852069e8e312c263aecdce8b62146c11d399f1c387d8b54119e221c4e199ae":"council","af0cb08e3fa332e0dfe9765e7e86270ee7ab10a5e7871556829a171145f4e0bd":"medicus","b1e90473b60926c140917618073d2317a4f238438abd9e88889ab376383a45b1":"sigma","b448f278d7eba715c111e07bbfae3c73b58e574356a935f19bbc1c9f3d2f209c":"teachers","bea56ea46f4bdd59660810a4d36e0a2b73d99e79cd037a28befc774a145ac105":"cosmos","c4bd3c36cb075e3491e9a64cd990b0b61f6e8fc62c93073b025d8c4e0c8da43c":"medidict","e2051bd8345fc8a340748d7dffc9d2203bc1f698aa790b26d5648a47b10a7863":"atrium","f9db374767b633dafbfc2430501b52ed5040a217e53ee04511c5932ef803e4f6":"book","fd53934d6e8cdce1e320a94c3af336d657fbc1dbc105599326f1e2e3d2c692d4":"arch"},"vault":"XRsTxE19nrwSWtZsB3eX4Z1RUdu0ZCs60xoVt0hxuxmsVQ8tN_RNlZ5W3uBXeb3abaRYyiMlZ9SL1AEeRsWaJGz8Ia1GURU8R6RWQHsmvKldK_4tp_vsMoMw6pXZ3jR0nMJFVZA7SnyOXgxMvXw98-95SEDRfce82Qh13aOBo5yOTG1KTldnxH50RN9Idl6N_VH0PX9dXf7ioN-qD5HAQ5exgs5qOGX0ksouXi5IhsKRxzwABHaaBHr9ClzzWrCsG7K5efcwU5LknkC9ntLO4qU8EV2EkRgSV388XQmWyTqP3n-10O1z-inCfHbhhtnMO9Sn0k2_VcA3gkIDkS8PImGTW-2fgFfv29sfSAGCsCS18Bg-rIcR125TOINYkFI3G26MREsFwqOtft3WS9pLs6Apmxxli75njRPTHGpyNYvciyjMmdh_VmSzmX4Lpb8nnP9fjKonCnZIceUhkv473MSR9FgSklNxfdU1EmBSuk0_HHmdbJkh9OYICuW5UR-nP1xqF26wa2JX7uq15CyXOCI_mzwjFgxDCJq-D1j44PE_R7VLN_wtQtY3O2LpywIWRk_jycOwyMdDhylFLuMSDb3M_2dAaldAaCkZfAkfHpn1335MZRr2i9e7kuPxn9tOOOGVxUMy0NrxVnhh5uO_eSxHCCIgy_q1nxnLUlubXj8RDLak1BC8QOG8SR4YlOlXTqX0oXkOHeumCset"};
+const PIN={"salt":"e6f221b4134e7d1299c860262ef3b50e","iter":600000,"len":10,"map":{"4c2bb61ba16d227260ab5707fd142fd9b2dab4aded762b85e5788473b14eb02e":"counsel","586f5d46aff4fa8a1ec85145678a1b318f415360d370d1023dc3ff0832f44b31":"reset","5908e4e801c3a7ce202ee2fb00b2a82d9023381911dd0fc6f7d4d47b18345a55":"broadcast","7c09f207cb406d68d3a63abca5f9a1862850b4e93cbeb668bc7536b134dba74b":"sigmas","808ebd10292a79e890cb94105e20efcd681a9be18a32ec2b7fd2edfe089d459e":"comic","8c869657a917ea2944d0796f960e2fd031ebd48cea7c6f8310fbe26023c73f29":"forum","9fb626390365f7f51508b2c9862c5cd4cf8879c28bab81539dd44002c7163f09":"kaist","a0b51e1102194aaba2c4ff6afaea96ed4b494d12eb23292cbd4aabab748e6dd1":"isomer","a6eb6df661bbce9c98e389d699fbfe8b54a552ec7399936495a2e3d6e8f792c4":"biom","a8852069e8e312c263aecdce8b62146c11d399f1c387d8b54119e221c4e199ae":"council","af0cb08e3fa332e0dfe9765e7e86270ee7ab10a5e7871556829a171145f4e0bd":"medicus","b1e90473b60926c140917618073d2317a4f238438abd9e88889ab376383a45b1":"sigma","b448f278d7eba715c111e07bbfae3c73b58e574356a935f19bbc1c9f3d2f209c":"teachers","bea56ea46f4bdd59660810a4d36e0a2b73d99e79cd037a28befc774a145ac105":"cosmos","c4bd3c36cb075e3491e9a64cd990b0b61f6e8fc62c93073b025d8c4e0c8da43c":"medidict","e2051bd8345fc8a340748d7dffc9d2203bc1f698aa790b26d5648a47b10a7863":"atrium","f9db374767b633dafbfc2430501b52ed5040a217e53ee04511c5932ef803e4f6":"book","fd53934d6e8cdce1e320a94c3af336d657fbc1dbc105599326f1e2e3d2c692d4":"arch"},"vault":"CFUDcNwN8Gy0xTmfdx8J8AhXXGCI3RCr7Vx1Pnqo-028yHsWx6KS9p0iLm7weVZiD5TwshFkgx8RiZKw15ECtD3ccqZ1irgHr81EubtYoTu75klTHoQCnmEczPTCIPQtR3-ORn7qbHtNccFW-RB5FH3ny8uli8eCkVGqA1nl-ZinXj4ts1a-sQza3gW_FtY-HEY7YAlNqZG_whtUx_ict2hyOsh9UrEiibv4xydiDpcbGeZu9v4nngTOtDDoX-AB9VvsvTpWr7dKqxSh8ZvB-aVJq6N6Ozb7w9BWZ8qcGa3x7zcOF-GgMPoUp0LP5GSKfcCMU7zRk9KIgeRfUbdBb-zdTjq6iop9vWehNg58RicSBx609T6rBAtx4PLOzdpxi_BuyGigxxz_v8UiuT-_RZm-ErR_LvZDunmzEWTh0Nf0ruEi01vLNUYHfmJMr6bURSdFxIOyeW6N3Fnp7UhbDq6qs1GIs4outQE-ZeJKpt_KBfRsBKZgDvqzTu5_zriVSwaK74khzunKm58zD7IYEs3FdWyg8fF55OVM9dN-v7KCWwFCKwjFOgC2MwIUVatOCoCDn2m9cF8g2mrkxLKwe_O4euzuZ--n7yT9XKautehDdfWZXfk0QuXPqyjmVsl3aela5NASwmdUYyI2-MqNMMIH87iLmrtj-qGBi7yVzRpLqdm1RYOkNdlfGyoN3wTOTh7bXq1Sua13TO85"};
 const BOOTHS=[{"id":"council","name":"학생회","topic":"호북상점","place":"3층 배움마당","floors":[3]},{"id":"book","name":"책이음","topic":"공포,미스터리를 도서를 소재로 한 귀신의 집","place":"1층 도서관","floors":[1]},{"id":"teachers","name":"티처스","topic":"가벼운 마음으로 떠나는 학교 탐방과 나만의 팔찌 만들기","place":"1~2층 채움마당","floors":[1,2]},{"id":"cosmos","name":"코스모스","topic":"지구과학 모티브 놀이동산","place":"2층 물리지구과학실1","floors":[2]},{"id":"kaist","name":"카이스트","topic":"공학 놀이공원","place":"2층 물리지구과학실2","floors":[2]},{"id":"sigmas","name":"시그마스팀","topic":"에너지 제로 학교: 전기 배틀","place":"2층 과학동아리실","floors":[2]},{"id":"counsel","name":"상담심리","topic":"타로와 미술심리를 통한 마음힐링","place":"2층 댄스동아리실","floors":[2]},{"id":"biom","name":"바이옴","topic":"바이옴 O2O 연구실: 생명과학 웹 퀴즈 및 현미경 관찰","place":"3층 화학생명과학실1","floors":[3]},{"id":"isomer","name":"아이소머","topic":"과학 원리 기반 음료 제조 체험형 부스","place":"3층 화학생명과학실2","floors":[3]},{"id":"medidict","name":"메디컬딕트","topic":"외과적 상처 봉합의 원리 이해 및 실습","place":"3층 과학동아리실","floors":[3]},{"id":"atrium","name":"아트리움","topic":"나만의 클리커 만들기","place":"3층 미술실","floors":[3]},{"id":"sigma","name":"시그마","topic":"수학 방탈출(피로 물든 선물 상자)","place":"3층 정독실","floors":[3]},{"id":"arch","name":"건축학개론","topic":"과자집 만들기","place":"4층 컴퓨터실2","floors":[4]},{"id":"medicus","name":"메디쿠스","topic":"의료상식 퀴즈를 활용한 방탈출","place":"4층 교과전용교실1","floors":[4]},{"id":"forum","name":"포럼","topic":"전쟁 참상 체험을 통한 평화의 중요성 이해하기","place":"4층 교과전용교실2","floors":[4]},{"id":"broadcast","name":"방송부","topic":"사진관","place":"4층 학생휴게실2","floors":[4]},{"id":"comic","name":"만화동아리","topic":"만화 작품 전시","place":"4층 교복보관실","floors":[4]}];
 const NEED=7,KEY="aul2026s",SKEY="aul2026-staff",FKEY="aul2026-try";
 const FILMS=[["미미미누의허수판독기","환승연애","하루하루(빅뱅) 뮤직비디오","2026 밈 모음","인사이드아웃2","약한 영웅","꽃보다 잡초","부산행","꽃보다 잔디","응답하라 1997"],
@@ -317,7 +319,7 @@ function draw(){
   h+=s.redeemed?`<li class="slot on gift${fresh==="council"?" new":""}"><div class="disc"><img src="assets/stamp-pink.png" alt="A.U.L festa 도장"></div>교환권 받음</li>`:`<li class="slot gift"><div class="disc"><img src="assets/stamp-pink.png" alt=""></div>교환권</li>`;
   $("#grid").innerHTML=h;
   const pass=()=>`<div class="pass">${qrSvg(ticketUrl(s))}</div>`;
-  $("#action").innerHTML=left?'<a class="cta" href="#pin">도장 받기</a><a class="show more" href="#am">부스 목록과 위치 보기</a>':s.redeemed?`<div class="done"><h2>옛날 간식 교환권 받기 완료</h2><p>${clock(s.redeemed)}</p></div><details class="box"><summary>확인 QR 다시 보기</summary>${pass()}</details>`:`<div class="done"><h2>학생회 부스에 이 QR을 보여주세요</h2><p>3층 배움마당에서 확인 후 교환권을 드려요.</p>${pass()}</div><button type="button" class="show" id="mine">교환권을 받았어요</button>`;
+  $("#action").innerHTML=left?'<a class="cta" href="#pin">도장 받기</a><a class="show more" href="#am">부스 목록과 위치 보기</a>':s.redeemed?`<div class="done"><h2>옛날 간식 교환권 받기 완료</h2><p>${clock(s.redeemed)}</p></div><details class="box"><summary>확인 QR 다시 보기</summary>${pass()}</details>`:`<div class="done"><h2>${deskOf(s.dev)}번 창구에 이 QR을 보여주세요</h2><p>3층 배움마당 학생회 부스에서 확인 후 교환권을 드려요.</p>${pass()}</div><button type="button" class="show" id="mine">교환권을 받았어요</button>`;
   const mine=$("#mine");if(mine)mine.onclick=()=>{if(!confirm("교환권을 실제로 받은 뒤에만 누르세요. 받았나요?"))return;const z=load();z.redeemed=Date.now();if(save(z)){fresh="council";draw();fresh=null}};
   $("#nostore").hidden=canStore();
   const kakao=/KAKAOTALK/i.test(navigator.userAgent);
@@ -389,6 +391,8 @@ function qr(text){
   return M}
 function qrSvg(text){const M=qr(text);let h="";M.forEach((l,y)=>l.forEach((v,x)=>{if(v)h+=`M${x+4} ${y+4}h1v1h-1z`}));
   return `<svg class="qr" viewBox="0 0 45 45" role="img" aria-label="학생회 확인용 QR" shape-rendering="crispEdges"><path d="M0 0h45v45H0z" fill="#fff"/><path d="${h}" fill="#000"/></svg>`}
+/* 창구: QR마다 1~4번이 정해져 있어 확인 폰이 여러 대여도 같은 QR은 항상 같은 폰이 맡는다 */
+const DESKS=4,deskOf=dev=>unb64(dev)[0]%DESKS+1,deskName=d=>d.length===DESKS?"전부":[...d].join("·")+"번";
 const ticketUrl=s=>location.origin+location.pathname+"#v="+ticket(s);
 
 /* ---------- 학생회 확인 화면 ---------- */
@@ -404,21 +408,26 @@ async function login(key){
 async function drawCheck(){
   const el=$("#verdict"),s=staff(),code=location.hash.startsWith("#v=")?location.hash.slice(3):"";
   if(!s){after=location.hash;el.innerHTML='<p>교환권을 주는 학생회 스태프만 쓰는 화면이에요.</p><a class="cta" href="#pin">학생회 PIN 입력</a>';return}
+  if(!s.desks){
+    const o=[["1234","한 대로 전부"],["12","1·2번"],["34","3·4번"],["1","1번"],["2","2번"],["3","3번"],["4","4번"]];
+    el.innerHTML=`<div class="verdict"><h2>이 폰이 맡을 창구</h2><p>확인 폰이 여러 대면 번호를 서로 겹치지 않게, 빠짐없이 나눠 맡으세요.</p></div><div class="desks">${o.map(([d,t])=>`<button type="button" class="show" data-d="${d}">${t}</button>`).join("")}</div>`;
+    $$("#verdict [data-d]").forEach(x=>x.onclick=()=>{const n=staff();n.desks=x.dataset.d;if(setStaff(n))drawCheck();else alert("저장하지 못했어요. 시크릿 모드를 끄고 다시 열어 주세요.")});return}
   const total=()=>Object.keys(staff().log).length;
-  const foot=()=>`<p class="word">이 기기의 확인 문구<b>${s.word}</b>지금까지 지급 ${total()}명</p><button type="button" class="show" id="logout">학생회 기기 해제</button>`;
+  const foot=()=>`<p class="word">이 기기의 확인 문구<b>${s.word}</b>맡은 창구 ${deskName(s.desks)}, 지금까지 지급 ${total()}명</p><button type="button" class="show" id="redesk">창구 바꾸기</button> <button type="button" class="show" id="logout">학생회 기기 해제</button>`;
   let h="";
   if(!code)h='<div class="verdict"><h2>준비됐어요</h2><p>이 휴대폰의 기본 카메라로 학생의 QR을 찍으세요.</p></div>';
   else{
     const v=await verify(code,s.keys).catch(()=>null);
     if(location.hash!=="#v="+code)return;
     if(!v)h='<div class="verdict bad"><h2>가짜이거나 잘못된 QR</h2><p>교환권을 주지 마세요. 다시 찍어도 같으면 총괄 담당자에게 알려 주세요.</p></div>';
+    else if(!s.desks.includes(deskOf(v.dev)))h=`<div class="verdict used"><h2>${deskOf(v.dev)}번 창구로 안내하세요</h2><p>도장은 진짜지만 이 폰이 맡은 창구가 아니에요. 여기서 교환권을 주지 마세요.</p></div>`;
     else if(s.log[v.dev])h=`<div class="verdict used"><h2>이미 지급한 QR</h2><p>${clock(s.log[v.dev])}에 교환권을 줬어요.</p></div>`;
     else h=`<div class="verdict good"><h2>진짜 도장 7개 확인</h2><p>${v.ids.map(i=>BOOTHS.find(b=>b.id===i).name).join(", ")}</p></div><button type="button" class="cta" id="give" data-dev="${v.dev}">교환권 지급 완료</button>`}
   el.innerHTML=h+foot();
   const g=$("#give");if(g)g.onclick=()=>{const n=staff();if(!n)return drawCheck();if(!n.log[g.dataset.dev])n.log[g.dataset.dev]=Date.now();
     if(setStaff(n)){try{localStorage.setItem(SKEY+"-log",JSON.stringify(n.log))}catch(e){}el.innerHTML=`<div class="verdict good"><h2>지급 기록 완료</h2><p>교환권을 건네주세요. 다음 학생의 QR을 찍으면 돼요.</p></div>`+foot();bind()}
     else alert("기록하지 못했어요. 시크릿 모드를 끄고 다시 열어 주세요.")};
-  function bind(){$("#logout").onclick=()=>{if(confirm("이 기기를 학생회 기기에서 해제할까요? 지급 기록은 남아요.")){localStorage.removeItem(SKEY);location.hash="#home"}}}
+  function bind(){$("#redesk").onclick=()=>{if(confirm("지급 기록은 폰마다 따로예요. 다른 폰이 이미 맡던 번호로 바꾸면 중복 지급을 못 잡아요. 바꿀까요?")){const n=staff();delete n.desks;setStaff(n);drawCheck()}};$("#logout").onclick=()=>{if(confirm("이 기기를 학생회 기기에서 해제할까요? 지급 기록은 남아요.")){localStorage.removeItem(SKEY);location.hash="#home"}}}
   bind()}
 
 async function press(k){

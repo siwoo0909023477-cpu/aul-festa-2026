@@ -142,7 +142,7 @@ td.mapcell{padding:0}
 #pin{text-align:center}
 #pin h1{font-size:1.6rem;font-weight:800;line-height:1.3;margin-bottom:var(--s1)}
 .dots{display:flex;justify-content:center;gap:8px;margin:var(--s4) 0 var(--s2)}
-.dots i:nth-child(3),.dots i:nth-child(6){margin-right:12px}
+.dots i:nth-child(3),.dots i:nth-child(6):not(:last-child){margin-right:12px}
 .dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--chalk)}
 .dots i.f{background:var(--chalk)}
 .msg{min-height:3.2em;display:grid;place-items:center}
@@ -194,34 +194,34 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 </section>
 
 <section class="view board" id="am" hidden>
-  <div class="head"><h1 tabindex="-1"><img src="assets/t-am.webp" alt="오전 프로그램" width="1268" height="192"></h1></div>
+  <div class="head"><h1 tabindex="-1"><img loading="lazy" src="assets/t-am.webp" alt="오전 프로그램" width="1268" height="192"></h1></div>
   <div class="jump hand"><a href="#booth" style="--c:var(--purple)">체험부스</a><a href="#photo" style="--c:var(--teal)">사진관</a><a href="#film" style="--c:var(--red)">영상제</a><a href="#tree" style="--c:var(--orange)">점등식</a><a href="#esports" style="--c:var(--green)">e 스포츠</a></div>
-  <div class="sec" id="booth" style="padding-top:12px"><div class="top"><h2 style="background:var(--purple)"><img src="assets/b-booth.webp" alt="동아리 체험부스" width="642" height="100"></h2><img src="assets/d-man.webp" alt="" width="224" height="228" style="width:15%"></div>
+  <div class="sec" id="booth" style="padding-top:12px"><div class="top"><h2 style="background:var(--purple)"><img loading="lazy" src="assets/b-booth.webp" alt="동아리 체험부스" width="642" height="100"></h2><img loading="lazy" src="assets/d-man.webp" alt="" width="224" height="228" style="width:15%"></div>
     <div class="floors" role="group" aria-label="층별로 보기" id="floors"></div><div id="floormap"></div><p class="note" id="maphint" style="margin-bottom:10px;font-size:.95rem">장소를 누르면 지도에서 위치를 볼 수 있어요.</p>
     <table class="hand"><colgroup><col style="width:24%"><col><col style="width:33%"></colgroup><thead><tr><th scope="col">동아리명</th><th scope="col">주제</th><th scope="col">장소</th></tr></thead><tbody id="booths"></tbody></table></div>
-  <div class="sec" id="photo"><div class="top"><h2 style="background:var(--teal)"><img src="assets/b-photo.webp" alt="호북이 사진관" width="554" height="102"></h2><img src="assets/d-plus.webp" alt="" width="160" height="140" style="width:12%"></div>
+  <div class="sec" id="photo"><div class="top"><h2 style="background:var(--teal)"><img loading="lazy" src="assets/b-photo.webp" alt="호북이 사진관" width="554" height="102"></h2><img loading="lazy" src="assets/d-plus.webp" alt="" width="160" height="140" style="width:12%"></div>
     <div class="note"><p>다양한 레트로 필터, 프레임을 사용하여 사진을 찍어보세요!</p><ul><li>장소: <span class="mark">3층 탈의실</span></li><li>주의사항: 인화 사진은 팀당 1장 제공되며, 촬영 부스 안 인원은 최대 5명 입니다.</li></ul></div>
     <button type="button" class="show" data-spot="photo" data-floor="3" data-cap="호북이 사진관: 3층 탈의실 (홈베이스)" aria-expanded="false">지도에서 위치 보기</button><div hidden style="margin-top:12px"></div>
-    <div class="art" style="justify-content:flex-end"><img src="assets/d-camera.webp" alt="" width="240" height="192" style="width:19%"></div></div>
-  <div class="sec" id="film" style="padding-top:0"><div class="top"><h2 style="background:var(--red)"><img src="assets/b-film.webp" alt="영상제 (호북극장)" width="722" height="108"></h2><img src="assets/d-note.webp" alt="" width="98" height="142" style="width:7%"></div>
+    <div class="art" style="justify-content:flex-end"><img loading="lazy" src="assets/d-camera.webp" alt="" width="240" height="192" style="width:19%"></div></div>
+  <div class="sec" id="film" style="padding-top:0"><div class="top"><h2 style="background:var(--red)"><img loading="lazy" src="assets/b-film.webp" alt="영상제 (호북극장)" width="722" height="108"></h2><img loading="lazy" src="assets/d-note.webp" alt="" width="98" height="142" style="width:7%"></div>
     <table class="hand film"><colgroup><col style="width:13%"><col><col style="width:13%"><col></colgroup><thead><tr><th scope="col" aria-label="1학년 반"></th><th scope="col">영상 주제</th><th scope="col" aria-label="2학년 반"></th><th scope="col">영상 주제</th></tr></thead><tbody id="films"></tbody></table></div>
-  <div class="sec" id="tree"><div class="top"><h2 style="background:var(--orange)"><img src="assets/b-tree.webp" alt="북트리 점등식" width="548" height="102"></h2><img src="assets/d-math.webp" alt="" width="406" height="344" style="width:20%"></div>
+  <div class="sec" id="tree"><div class="top"><h2 style="background:var(--orange)"><img loading="lazy" src="assets/b-tree.webp" alt="북트리 점등식" width="548" height="102"></h2><img loading="lazy" src="assets/d-math.webp" alt="" width="406" height="344" style="width:20%"></div>
     <ul class="note"><li>점등식 시간: 9시 30~40분</li><li>북트리 전시는 12월 28일 월요일까지 진행합니다.</li></ul></div>
-  <div class="sec" id="esports"><div class="top"><h2 class="wide" style="background:var(--green)"><img src="assets/b-esports.webp" alt="e 스포츠 (브롤스타즈 챔피언쉽)" width="1252" height="110"></h2></div>
+  <div class="sec" id="esports"><div class="top"><h2 class="wide" style="background:var(--green)"><img loading="lazy" src="assets/b-esports.webp" alt="e 스포츠 (브롤스타즈 챔피언쉽)" width="1252" height="110"></h2></div>
     <div class="note"><p><span class="mark">1층 위클래스 앞</span> 고3 최강 팀을 가리는 뜨거운 승부가 펼쳐집니다! 1부 예선전을 거쳐 2부 결승전에서 대망의 우승팀을 가립니다. 과연 북면고 최후의 브롤러는 누가 될까요??</p></div>
     <button type="button" class="show" data-spot="wee" data-floor="1" data-cap="1층 위클래스 앞" aria-expanded="false">지도에서 위치 보기</button><div hidden style="margin-top:12px"></div>
-    <div class="art"><img src="assets/d-star.webp" alt="" width="110" height="112" style="width:10%"><img src="assets/d-game.webp" alt="" width="640" height="284" style="width:52%"></div></div>
+    <div class="art"><img loading="lazy" src="assets/d-star.webp" alt="" width="110" height="112" style="width:10%"><img loading="lazy" src="assets/d-game.webp" alt="" width="640" height="284" style="width:52%"></div></div>
 </section>
 
 <section class="view board" id="pm" hidden>
-  <div class="head" id="stage"><h1 tabindex="-1"><img src="assets/t-pm.webp" alt="오후 프로그램" width="1230" height="230" style="width:74%;margin:0"></h1>
-    <h2 style="display:flex;justify-content:center;align-items:center;width:74.5%;height:42px;margin-top:8px;border-radius:9px;background:var(--blue)"><img src="assets/b-stage.webp" alt="공연" width="188" height="104" style="height:25px;width:auto"></h2>
-    <img src="assets/d-suncat.webp" alt="" width="414" height="424" style="position:absolute;right:-1%;bottom:-8px;width:25%"></div>
+  <div class="head" id="stage"><h1 tabindex="-1"><img loading="lazy" src="assets/t-pm.webp" alt="오후 프로그램" width="1230" height="230" style="width:74%;margin:0"></h1>
+    <h2 style="display:flex;justify-content:center;align-items:center;width:74.5%;height:42px;margin-top:8px;border-radius:9px;background:var(--blue)"><img loading="lazy" src="assets/b-stage.webp" alt="공연" width="188" height="104" style="height:25px;width:auto"></h2>
+    <img loading="lazy" src="assets/d-suncat.webp" alt="" width="414" height="424" style="position:absolute;right:-1%;bottom:-8px;width:25%"></div>
   <table class="hand" style="margin-top:8px"><colgroup><col style="width:32%"><col style="width:19%"><col></colgroup><thead><tr><th scope="col">팀명</th><th scope="col">부문</th><th scope="col">곡(제목)명</th></tr></thead><tbody id="shows"></tbody></table>
 </section>
 
 <section class="view board" id="stamp" hidden>
-  <h1 tabindex="-1"><img src="assets/t-stamp.webp" alt="창원북면고 부스 스탬프 투어" width="1236" height="132"></h1>
+  <h1 tabindex="-1"><img loading="lazy" src="assets/t-stamp.webp" alt="창원북면고 부스 스탬프 투어" width="1236" height="132"></h1>
   <p class="count hand" data-progress aria-live="polite"></p>
   <p class="alert" id="nostore" hidden>이 브라우저에서는 도장이 저장되지 않아요. 시크릿(개인정보 보호) 모드를 끄고 다시 열어 주세요.</p>
   <ol class="grid hand" id="grid"></ol>
@@ -235,7 +235,7 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 <section class="view board" id="pin" hidden>
   <h1 tabindex="-1" id="pinTitle">스태프 PIN 입력</h1>
   <p id="pinHelp"></p>
-  <div class="dots" id="dots" role="img" aria-label="0자리 입력됨"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="dots" id="dots" role="img" aria-label="0자리 입력됨"></div>
   <p class="msg" id="msg" role="status"></p>
   <div class="keys" id="keys"></div>
 </section>
@@ -253,9 +253,9 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 </div></nav>
 <script>
 "use strict";
-const PIN={"salt":"e6f221b4134e7d1299c860262ef3b50e","iter":600000,"len":10,"map":{"4c2bb61ba16d227260ab5707fd142fd9b2dab4aded762b85e5788473b14eb02e":"counsel","586f5d46aff4fa8a1ec85145678a1b318f415360d370d1023dc3ff0832f44b31":"reset","5908e4e801c3a7ce202ee2fb00b2a82d9023381911dd0fc6f7d4d47b18345a55":"broadcast","7c09f207cb406d68d3a63abca5f9a1862850b4e93cbeb668bc7536b134dba74b":"sigmas","808ebd10292a79e890cb94105e20efcd681a9be18a32ec2b7fd2edfe089d459e":"comic","8c869657a917ea2944d0796f960e2fd031ebd48cea7c6f8310fbe26023c73f29":"forum","9fb626390365f7f51508b2c9862c5cd4cf8879c28bab81539dd44002c7163f09":"kaist","a0b51e1102194aaba2c4ff6afaea96ed4b494d12eb23292cbd4aabab748e6dd1":"isomer","a6eb6df661bbce9c98e389d699fbfe8b54a552ec7399936495a2e3d6e8f792c4":"biom","a8852069e8e312c263aecdce8b62146c11d399f1c387d8b54119e221c4e199ae":"council","af0cb08e3fa332e0dfe9765e7e86270ee7ab10a5e7871556829a171145f4e0bd":"medicus","b1e90473b60926c140917618073d2317a4f238438abd9e88889ab376383a45b1":"sigma","b448f278d7eba715c111e07bbfae3c73b58e574356a935f19bbc1c9f3d2f209c":"teachers","bea56ea46f4bdd59660810a4d36e0a2b73d99e79cd037a28befc774a145ac105":"cosmos","c4bd3c36cb075e3491e9a64cd990b0b61f6e8fc62c93073b025d8c4e0c8da43c":"medidict","e2051bd8345fc8a340748d7dffc9d2203bc1f698aa790b26d5648a47b10a7863":"atrium","f9db374767b633dafbfc2430501b52ed5040a217e53ee04511c5932ef803e4f6":"book","fd53934d6e8cdce1e320a94c3af336d657fbc1dbc105599326f1e2e3d2c692d4":"arch"},"vault":"CFUDcNwN8Gy0xTmfdx8J8AhXXGCI3RCr7Vx1Pnqo-028yHsWx6KS9p0iLm7weVZiD5TwshFkgx8RiZKw15ECtD3ccqZ1irgHr81EubtYoTu75klTHoQCnmEczPTCIPQtR3-ORn7qbHtNccFW-RB5FH3ny8uli8eCkVGqA1nl-ZinXj4ts1a-sQza3gW_FtY-HEY7YAlNqZG_whtUx_ict2hyOsh9UrEiibv4xydiDpcbGeZu9v4nngTOtDDoX-AB9VvsvTpWr7dKqxSh8ZvB-aVJq6N6Ozb7w9BWZ8qcGa3x7zcOF-GgMPoUp0LP5GSKfcCMU7zRk9KIgeRfUbdBb-zdTjq6iop9vWehNg58RicSBx609T6rBAtx4PLOzdpxi_BuyGigxxz_v8UiuT-_RZm-ErR_LvZDunmzEWTh0Nf0ruEi01vLNUYHfmJMr6bURSdFxIOyeW6N3Fnp7UhbDq6qs1GIs4outQE-ZeJKpt_KBfRsBKZgDvqzTu5_zriVSwaK74khzunKm58zD7IYEs3FdWyg8fF55OVM9dN-v7KCWwFCKwjFOgC2MwIUVatOCoCDn2m9cF8g2mrkxLKwe_O4euzuZ--n7yT9XKautehDdfWZXfk0QuXPqyjmVsl3aela5NASwmdUYyI2-MqNMMIH87iLmrtj-qGBi7yVzRpLqdm1RYOkNdlfGyoN3wTOTh7bXq1Sua13TO85"};
+const PIN={"salt":"e6f221b4134e7d1299c860262ef3b50e","iter":600000,"len":6,"staffLen":10,"council":"a8852069e8e312c263aecdce8b62146c11d399f1c387d8b54119e221c4e199ae","reset":"318e44d731172643b981523fe377d81dfc0877d0306ccc323d75da8b38fff798","tag":{"911":"book","777":"teachers","741":"cosmos","128":"kaist","367":"sigmas","989":"counsel","84":"biom","32":"isomer","984":"medidict","369":"atrium","962":"sigma","691":"arch","1007":"medicus","425":"forum","330":"broadcast","59":"comic"},"vault":"hF2YJhulMLHW3T6q-IcX3qqwdOALs2va-HeEjKOaMbrvpvidYKy6SMATKQHULE3bUGAsUvwqwPEoGUG75tumkfpHjfOpRITHpZTWth3tFqbw4TMRz5j6r-QgRgA2h9k3G4Ji9xz7oVnQIqQnPZYGUEEehOmH3Kboi6PXEb6v58l7zHFSoEGJha6xZxRVHiAJm4TF4zgjTshyRPVXs5fQzZztHW1ltcc2LyM5Z_Q_eJyrfOFUsiN115a0RKfEUlImtVblxhZfAfridrwSbEq6VKMh5_vZOvZRfkkvK_hp9nJncIz2Neidv5aH0r0E79jcdEhrrr_N3gJBOrhTmBdT2fP0x7byRodSk3seMnzTGK0jYeGcwZgb5hx-KOAuXCB-c-XT924ExMfGmxVMapkFTJAlD7ZVF1oj47l4yaT6tVHv_qHcbSZWCRN6BPEchZGV-EQE4xqCxxmN0Qvmh-_D0n8m5m9eAoGTCVLXHAGIF4zyZaZgRKOkAxbcTFYuue278FFmx27Dcm7nvYB6cBRrTQ3jdu29luUDOYyOGVg2YC6idpg17KXirQ3f5hVXyBBzXln54C-PvmwDJayMA_2XSHgQ6BHjj6rnFHKQgEf7lDoFuDwgjQUGIB8Lr9oNPZ9BvPbQPxdR15hcesLaX-nPyN_yxFXuu09v3YnnhUivoBQI-A-YCiUqM_Hx8e3QK-L56jLKi7zMCRVc7QZn"};
 const BOOTHS=[{"id":"council","name":"학생회","topic":"호북상점","place":"3층 배움마당","floors":[3]},{"id":"book","name":"책이음","topic":"공포,미스터리를 도서를 소재로 한 귀신의 집","place":"1층 도서관","floors":[1]},{"id":"teachers","name":"티처스","topic":"가벼운 마음으로 떠나는 학교 탐방과 나만의 팔찌 만들기","place":"1~2층 채움마당","floors":[1,2]},{"id":"cosmos","name":"코스모스","topic":"지구과학 모티브 놀이동산","place":"2층 물리지구과학실1","floors":[2]},{"id":"kaist","name":"카이스트","topic":"공학 놀이공원","place":"2층 물리지구과학실2","floors":[2]},{"id":"sigmas","name":"시그마스팀","topic":"에너지 제로 학교: 전기 배틀","place":"2층 과학동아리실","floors":[2]},{"id":"counsel","name":"상담심리","topic":"타로와 미술심리를 통한 마음힐링","place":"2층 댄스동아리실","floors":[2]},{"id":"biom","name":"바이옴","topic":"바이옴 O2O 연구실: 생명과학 웹 퀴즈 및 현미경 관찰","place":"3층 화학생명과학실1","floors":[3]},{"id":"isomer","name":"아이소머","topic":"과학 원리 기반 음료 제조 체험형 부스","place":"3층 화학생명과학실2","floors":[3]},{"id":"medidict","name":"메디컬딕트","topic":"외과적 상처 봉합의 원리 이해 및 실습","place":"3층 과학동아리실","floors":[3]},{"id":"atrium","name":"아트리움","topic":"나만의 클리커 만들기","place":"3층 미술실","floors":[3]},{"id":"sigma","name":"시그마","topic":"수학 방탈출(피로 물든 선물 상자)","place":"3층 정독실","floors":[3]},{"id":"arch","name":"건축학개론","topic":"과자집 만들기","place":"4층 컴퓨터실2","floors":[4]},{"id":"medicus","name":"메디쿠스","topic":"의료상식 퀴즈를 활용한 방탈출","place":"4층 교과전용교실1","floors":[4]},{"id":"forum","name":"포럼","topic":"전쟁 참상 체험을 통한 평화의 중요성 이해하기","place":"4층 교과전용교실2","floors":[4]},{"id":"broadcast","name":"방송부","topic":"사진관","place":"4층 학생휴게실2","floors":[4]},{"id":"comic","name":"만화동아리","topic":"만화 작품 전시","place":"4층 교복보관실","floors":[4]}];
-const NEED=7,KEY="aul2026s",SKEY="aul2026-staff",FKEY="aul2026-try";
+const NEED=7,KEY="aul2026d6",SKEY="aul2026-staff6",FKEY="aul2026-try";
 const FILMS=[["미미미누의허수판독기","환승연애","하루하루(빅뱅) 뮤직비디오","2026 밈 모음","인사이드아웃2","약한 영웅","꽃보다 잡초","부산행","꽃보다 잔디","응답하라 1997"],
 ["상식을 찾아서","숏박스(이진)","바람","타이타닉","극한직업","8번출구","2026 유행 모음집","기리고","태양의후예","Candy 뮤직비디오<br>(H.O.T.,<wbr>NCT&nbsp;DREAM)"]];
 const SHOWS=[["1학년 2반","댄스","Must have love 외 2곡"],["행복한 크리스마스","노래","행복한 나를"],["영상제 우수작 시상"],["이든","밴드","혜성, 이밤이 지나면"],["일반밴드","밴드","Until I found You, Shut up and dance"],["ORB","밴드","항해, stand up"],["Team Musical","뮤지컬","죽음의 게임"],["Flame","댄스","Any motion 외 2곡"],["Special Stage"]];
@@ -334,15 +334,16 @@ function dots(){$$("#dots i").forEach((d,i)=>d.classList.toggle("f",i<pin.length
 function say(t,bad){$("#msg").textContent=t;$("#msg").classList.toggle("bad",!!bad)}
 function tries(){try{return JSON.parse(localStorage.getItem(FKEY))||{n:0,until:0}}catch(e){return{n:0,until:0}}}
 function setTries(t){try{localStorage.setItem(FKEY,JSON.stringify(t))}catch(e){}}
-function waiting(){return Math.min(30,Math.ceil((tries().until-Date.now())/1000))}
+function waiting(){const w=Math.ceil((Number(tries().until)-Date.now())/1000);return w>0&&w<=31?w:0}
 function lockUi(){
   clearTimeout(timer);const w=waiting(),lock=w>0||busy;
   $$("#keys button").forEach(b=>{if(b.dataset.k!=="x")b.disabled=lock});
   if(w>0){say(`PIN이 여러 번 틀렸어요. ${w}초 뒤에 다시 입력해 주세요.`,true);timer=setTimeout(lockUi,500)}
   else if(!busy&&/초 뒤/.test($("#msg").textContent))say("")}
-function openPin(){pin="";dots();say("");
+const plen=()=>after?PIN.staffLen:PIN.len; // 부스 6자리, 학생회 10자리
+function openPin(){pin="";$("#dots").innerHTML="<i></i>".repeat(plen());dots();say("");
   $("#pinTitle").textContent=after?"학생회 PIN 입력":"스태프 PIN 입력";
-  $("#pinHelp").textContent=after?"학생회 휴대폰에서만 입력하세요.":"부스 담당 스태프에게 휴대폰을 보여주세요.";lockUi()}
+  $("#pinHelp").textContent=after?"학생회 휴대폰에서만 10자리를 입력하세요.":"부스 담당 스태프에게 휴대폰을 보여주세요.";lockUi()}
 const enc=new TextEncoder();
 const b64=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const unb64=t=>Uint8Array.from(atob(t.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
@@ -397,7 +398,7 @@ const ticketUrl=s=>location.origin+location.pathname+"#v="+ticket(s);
 
 /* ---------- 학생회 확인 화면 ---------- */
 let after=null; // 학생회 로그인 뒤 돌아갈 주소
-function staff(){try{const v=JSON.parse(localStorage.getItem(SKEY));return v&&v.keys&&v.keys.length===CLUBS.length?v:null}catch(e){return null}}
+function staff(){try{const v=JSON.parse(localStorage.getItem(SKEY));return v&&Array.isArray(v.keys)&&v.keys.length===CLUBS.length&&v.log&&typeof v.log==="object"?v:null}catch(e){return null}}
 function setStaff(v){try{localStorage.setItem(SKEY,JSON.stringify(v));return true}catch(e){return false}}
 async function login(key){
   const k=await crypto.subtle.importKey("raw",key,"AES-GCM",false,["decrypt"]),v=unb64(PIN.vault);
@@ -434,13 +435,13 @@ async function press(k){
   if(k==="x"){const b=after;after=null;location.replace(b?"#home":"#stamp");return}
   if(busy||waiting()>0)return;
   if(k==="d"){pin=pin.slice(0,-1);dots();return}
-  if(pin.length>=PIN.len)return;
+  if(pin.length>=plen())return;
   if(!pin)say("");
   pin+=k;dots();
-  if(pin.length<PIN.len)return;
+  if(pin.length<plen())return;
   busy=true;say("확인하고 있어요");lockUi();
   let id,key,err=false;
-  try{const r=await derive(pin);id=PIN.map[r.check];key=r.key}catch(e){err=true}
+  try{const r=await derive(pin);id=after?(r.check===PIN.council?"council":null):r.check===PIN.reset?"reset":PIN.tag[parseInt(r.check.slice(0,3),16)>>2];key=r.key}catch(e){err=true}
   busy=false;pin="";dots();
   if($("#pin").hidden)return;
   if(err)say("이 브라우저에서는 PIN을 확인할 수 없어요. Safari나 Chrome으로 열어 주세요.",true);
@@ -452,7 +453,6 @@ async function accept(id,key){
     if(!await login(key))return say("이 브라우저에는 저장할 수 없어요. 시크릿 모드를 끄고 다시 열어 주세요.",true);
     const b=after;after=null;location.replace(b);return}
   const s=load(),n=s.stamps.length;
-  if(id==="council")return say("학생회 PIN은 학생회 휴대폰에서만 입력하세요. 학생 휴대폰에는 필요 없어요.",true);
   if(id==="reset"){if(confirm("이 휴대폰의 도장을 모두 지울까요? 되돌릴 수 없어요.")){if(save({dev:null,stamps:[],redeemed:null}))finish(null);else say("지우지 못했어요. 다시 시도해 주세요.",true)}return}
   if(s.stamps.some(x=>x.id===id))return say(`${BOOTHS.find(b=>b.id===id).name} 도장은 이미 받았어요.`,true);
   if(n>=NEED)return say("도장 7개를 모두 모았어요. 학생회 부스로 가세요.",true);
@@ -480,7 +480,7 @@ addEventListener("hashchange",route);
 addEventListener("storage",()=>draw());
 addEventListener("pageshow",e=>{if(e.persisted)draw()});
 route(true);
-if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker"in navigator&&location.protocol==="https:")setTimeout(()=>navigator.serviceWorker.register("sw.js").catch(()=>{}),navigator.serviceWorker.controller?0:3000+Math.random()*12000);
 </script>
 </body>
 </html>

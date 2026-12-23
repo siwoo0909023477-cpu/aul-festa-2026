@@ -1,5 +1,5 @@
 // 새 버전을 항상 먼저 받고, 와이파이가 끊기거나 4초 넘게 느릴 때만 저장본을 보여준다.
-const C="aul-1797983549";
+const C="aul-1797984221";
 const FILES=["./","assets/b-booth.webp","assets/b-esports.webp","assets/b-film.webp","assets/b-photo.webp","assets/b-stage.webp","assets/b-tree.webp","assets/board.webp","assets/body.woff","assets/brush.webp","assets/cover.webp","assets/d-arrow.webp","assets/d-camera.webp","assets/d-game.webp","assets/d-man.webp","assets/d-math.webp","assets/d-note.webp","assets/d-plus.webp","assets/d-star.webp","assets/d-suncat.webp","assets/digit.woff","assets/frame.webp","assets/hand.woff","assets/share.jpg","assets/stamp-blue.png","assets/stamp-pink.png","assets/t-am.webp","assets/t-pm.webp","assets/t-stamp.webp","assets/wood.webp"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("aul-")&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
